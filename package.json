@@ -1,0 +1,13 @@
+{
+ "name": "lpread",
+ "version": "1.0.0",
+ "private": true,
+ "dependencies": {
+  "@capacitor/core": "^8.0.0",
+  "@capacitor/android": "^8.0.0",
+  "pdfjs-dist": "3.11.174"
+ },
+ "devDependencies": {
+  "@capacitor/cli": "^8.0.0"
+ }
+}

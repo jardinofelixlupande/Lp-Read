@@ -54,7 +54,9 @@
   <button class="mi" id="mi-rep">Repor palavras “já conheço”</button>
   <button class="mi" id="mi-exp">Exportar backup (ficheiro)</button>
   <label class="mi" for="bkf">Importar backup</label><input id="bkf" type="file" accept="application/json,.json" hidden>
-  <button class="mi" disabled>Backup na nuvem (em breve)</button>
+  <p id="cu" style="opacity:.8;margin:10px 0 0"></p>
+  <button class="mi" id="mi-in">Entrar com Google</button>
+  <button class="mi" id="mi-sync" hidden>Sincronizar agora</button>
   <label class="mi sel">Limite de livros<select id="mx"><option value="3">3 livros</option><option value="5">5 livros</option><option value="10">10 livros</option><option value="20">20 livros</option><option value="50">50 livros</option><option value="0">Sem limite</option></select></label>
   <p id="mst" style="opacity:.8;margin:8px 0 0"></p>
   <button class="cl">Fechar</button>
@@ -90,6 +92,7 @@
 <script src="js/data/dict-pt.js"></script>
 <script src="js/reader/dictionary.js"></script>
 <script src="js/menu/menu.js"></script>
+<script src="firebase/firebase-config.js"></script>
 <script src="js/cloud/cloud.js"></script>
 <script src="js/main.js"></script>
 </body>
