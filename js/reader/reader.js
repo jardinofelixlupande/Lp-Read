@@ -1,6 +1,6 @@
 /* LPRead – Leitor: abrir livro, rolagem, progresso, favoritos */
 /* leitor */
-function openBook(b){cur=b;hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();$('#lib').hidden=true;$('#rd').hidden=false;$('#tt').textContent=b.title;
+function openBook(b){cur=b;history.pushState({lp:1},'');hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();$('#lib').hidden=true;$('#rd').hidden=false;$('#tt').textContent=b.title;
   const c=$('#txt');c.innerHTML='';
   b.blocks.forEach((k,i)=>{const e=document.createElement(k.k==='f'?'button':k.k==='h'?'h'+(k.lv||2):'p');e.dataset.i=i;
     if(k.k==='f'){e.className='fig';e.textContent='Figura da página '+k.n+' · toque para ver';e.onclick=ev=>{ev.stopPropagation();$('#im').src=k.src;resetZ();$('#iv').hidden=false}}
@@ -19,7 +19,12 @@ $('#sc').onclick=ev=>{if(getSelection().toString().trim())return;
   if(document.querySelector('#sh:not([hidden]),#fs:not([hidden]),#ss:not([hidden]),#mn:not([hidden]),#ts:not([hidden]),#wd:not([hidden]),#vc:not([hidden])'))closeSheets();
   else if(S.mode==='pages'&&(ev.clientX<innerWidth*.22||ev.clientX>innerWidth*.78))$('#sc').scrollBy({left:(ev.clientX<innerWidth/2?-1:1)*$('#sc').clientWidth,behavior:'smooth'});
   else $('#bt').hidden=!$('#bt').hidden};
-$('#bk').onclick=async()=>{try{await put(cur)}catch(e){}cur=null;$('#rd').hidden=true;$('#lib').hidden=false;renderLib()};
+async function closeBook(){try{await put(cur)}catch(e){}cur=null;$('#rd').hidden=true;$('#lib').hidden=false;renderLib()}
+$('#bk').onclick=()=>{if(history.state&&history.state.lp)history.back();else closeBook()};
+addEventListener('popstate',()=>{if(!cur)return;
+  if(!$('#iv').hidden){$('#iv').hidden=true;history.pushState({lp:1},'');return}
+  if(document.querySelector('#sh:not([hidden]),#fs:not([hidden]),#ss:not([hidden]),#mn:not([hidden]),#ts:not([hidden]),#wd:not([hidden]),#vc:not([hidden])')){closeSheets();history.pushState({lp:1},'');return}
+  closeBook()});
 
 function renderFav(){const l=$('#fl');l.innerHTML=cur.fav.length?'':'<p style="opacity:.7">Selecione um trecho no texto (segure e arraste) e toque em Favoritar trecho.</p>';
   cur.fav.forEach(f=>{const d=document.createElement('div');d.className='fv';d.innerHTML='<span></span><button>Ir</button><button>Remover</button>';
