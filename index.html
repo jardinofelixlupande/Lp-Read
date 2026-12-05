@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LPRead – Teu livro. Teu jeito</title>
+<meta name="theme-color" content="#f1e6c9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="lib">
+  <header class="lh"><b class="logo">LPRead</b><button id="cfgl" aria-label="Aparência"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button><button id="lmo" aria-label="Mais opções"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></header>
+  <h1>A tua biblioteca.</h1>
+  <p class="h2">Ao teu ritmo.</p>
+  <p class="s">Todos os teus livros, num só lugar.</p>
+  <input id="f" type="file" accept="application/pdf" hidden>
+  <div id="empty" class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 3.5 5v13c4.5-.3 6.8.2 8.5 1.5 1.7-1.3 4-1.8 8.5-1.5V5c-4.5-.3-6.8.2-8.5 1.5zM12 6.5v13"/></svg>
+    <h2>A tua próxima leitura começa aqui.</h2>
+    <p>Importa um PDF para começar a construir a tua biblioteca.</p>
+    <label for="f" class="imp">+ Importar primeiro PDF</label>
+  </div>
+  <label for="f" id="more" class="imp sm" hidden>+ Importar PDF</label>
+  <div id="msg"></div>
+  <div id="list"></div>
+  <p class="ft">A tua biblioteca pessoal começa com um livro.</p>
+</div>
+
+  <div id="sh" hidden>
+    <div class="row" id="th">
+      <button data-t="auto">Auto</button><button data-t="light">Claro</button><button data-t="dark">Escuro</button><button data-t="sepia">Sépia</button>
+    </div>
+    <div class="row" id="md" style="margin-top:10px"><button data-m="scroll">Rolagem</button><button data-m="pages">Páginas (deslizar)</button></div>
+    <div class="row" id="al" style="margin-top:10px"><button data-a="justify">Justificado</button><button data-a="left">À esquerda</button></div>
+    <label><span>Letra</span><select id="ff" style="flex:1;padding:8px;background:var(--bg);border:0;border-radius:8px">
+      <option value="Georgia,serif">Georgia</option><option value="'Times New Roman',serif">Times</option>
+      <option value="system-ui,sans-serif">Sem serifa</option><option value="Verdana,sans-serif">Verdana</option><option value="'Courier New',monospace">Courier</option></select></label>
+    <label><span>Tamanho</span><input id="sz" type="range" min="14" max="34" step="1"></label>
+    <label><span>Espaço</span><input id="lh" type="range" min="1.3" max="2.3" step=".05"></label>
+    <label><span>Margens</span><input id="mr" type="range" min="8" max="44" step="2"></label>
+    <label><span>Cor de fundo</span><input id="bgc" type="color"><button id="bgr">Padrão</button></label>
+    <button class="cl">Fechar</button>
+  </div>
+
+<div id="mn" hidden>
+  <b>Mais opções</b>
+  <button class="mi" id="mi-toc">Sumário</button>
+  <button class="mi" id="mi-fav">Favoritos</button>
+  <button class="mi" id="mi-voc">Meu vocabulário</button>
+  <label class="mi sel">Palavras difíceis<select id="dwt"><option value="1">Sublinhar</option><option value="0">Não sublinhar</option></select></label>
+  <button class="mi" id="mi-rep">Repor palavras “já conheço”</button>
+  <button class="mi" id="mi-exp">Exportar backup (ficheiro)</button>
+  <label class="mi" for="bkf">Importar backup</label><input id="bkf" type="file" accept="application/json,.json" hidden>
+  <button class="mi" disabled>Backup na nuvem (em breve)</button>
+  <label class="mi sel">Limite de livros<select id="mx"><option value="3">3 livros</option><option value="5">5 livros</option><option value="10">10 livros</option><option value="20">20 livros</option><option value="50">50 livros</option><option value="0">Sem limite</option></select></label>
+  <p id="mst" style="opacity:.8;margin:8px 0 0"></p>
+  <button class="cl">Fechar</button>
+</div>
+<div id="wd" hidden><b id="wt" style="font:800 24px var(--ff)"></b><p id="wdf" style="margin:8px 0;line-height:1.45"></p><p id="wsy" style="opacity:.8;margin:0 0 6px"></p><p id="wcx" style="opacity:.7;font:italic .95em var(--ff);margin:6px 0 14px"></p><div class="row"><button id="wk">Já conheço</button><button id="ws">Guardar</button></div><button class="cl">Fechar</button></div>
+<div id="vc" hidden><b>Meu vocabulário</b><div id="vl"></div><button class="cl">Fechar</button></div>
+<div id="ts" hidden><b>Sumário</b><div id="tl"></div><button class="cl">Fechar</button></div>
+<div id="rd" hidden>
+  <div id="sc"><div id="txt"></div></div>
+  <div class="top" id="tb"><button id="bk" aria-label="Voltar">←</button><div class="tt" id="tt"></div><button id="sb" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button id="fa">★</button><button id="aa" aria-label="Aparência">Aa</button><button id="mo" aria-label="Mais opções"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
+  <div class="bot" id="bt"><div class="bar"><i id="pb" style="width:0"></i></div><span id="pc">0%</span></div>
+  <div id="fs" hidden><b>Favoritos</b><div id="fl"></div><button class="cl">Fechar</button></div>
+  <div id="ss" hidden><input id="q" type="search" placeholder="Buscar palavra no livro"><div id="sr"></div><button class="cl">Fechar</button></div>
+  <button id="sf" hidden>★ Favoritar trecho</button>
+  <div id="sn" hidden><button id="sp">◀</button><span id="sc2"></span><button id="snx">▶</button><button id="sx">✕</button></div>
+  <button id="jb" hidden>↩ Voltar ao ponto anterior</button>
+</div>
+
+<div id="iv" hidden><div class="bx" id="bx"><img id="im" alt="Figura do livro"></div>
+  <div class="ct"><button id="zm">Ampliar</button><button id="ic">Fechar</button></div></div>
+
+<script src="js/core/state.js"></script>
+<script src="js/storage/local-db.js"></script>
+<script src="js/library/library.js"></script>
+<script src="js/importer/pdf-import.js"></script>
+<script src="js/reader/reader.js"></script>
+<script src="js/reader/settings.js"></script>
+<script src="js/reader/annotations.js"></script>
+<script src="js/reader/navigation.js"></script>
+<script src="js/reader/image-viewer.js"></script>
+<script src="js/storage/backup.js"></script>
+<script src="js/reader/toc.js"></script>
+<script src="js/data/dict-pt.js"></script>
+<script src="js/reader/dictionary.js"></script>
+<script src="js/menu/menu.js"></script>
+<script src="js/cloud/cloud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
