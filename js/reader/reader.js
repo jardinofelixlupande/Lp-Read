@@ -2,8 +2,8 @@
 /* leitor */
 function openBook(b){cur=b;history.pushState({lp:1},'');hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();$('#lib').hidden=true;$('#rd').hidden=false;$('#tt').textContent=b.title;
   const c=$('#txt');c.innerHTML='';
-  b.blocks.forEach((k,i)=>{const e=document.createElement(k.k==='f'?'button':k.k==='h'?'h'+(k.lv||2):'p');e.dataset.i=i;
-    if(k.k==='f'){e.className='fig';e.textContent='Figura da página '+k.n+' · toque para ver';e.onclick=ev=>{ev.stopPropagation();$('#im').src=k.src;resetZ();$('#iv').hidden=false}}
+  b.blocks.forEach((k,i)=>{const e=document.createElement(k.k==='f'?'figure':k.k==='h'?'h'+(k.lv||2):'p');e.dataset.i=i;
+    if(k.k==='f'){e.className='fig';const im=new Image();im.src=k.src;im.loading='lazy';im.alt=k.lb||'Figura';const cp=document.createElement('span');cp.textContent=(k.lb||'Figura')+' · p. '+k.n+' · toque para ampliar';e.append(im,cp);e.onclick=ev=>{ev.stopPropagation();$('#im').src=k.src;resetZ();$('#iv').hidden=false}}
     else paint(e,k,i);c.append(e)});
   requestAnimationFrame(()=>{goTo(b.pos);prog()});renderFav()}
 function topIdx(){const sc=$('#sc'),ch=$('#txt').children,pg=S.mode==='pages',y=pg?sc.scrollLeft-2:sc.scrollTop+80;let lo=0,hi=ch.length-1;

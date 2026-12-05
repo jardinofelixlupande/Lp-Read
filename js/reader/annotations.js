@@ -14,9 +14,11 @@ document.addEventListener('selectionchange',()=>{const s=getSelection(),t=s.toSt
   if(!cur||!t||!s.anchorNode){$('#sf').hidden=true;return}
   const n=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement,b=n&&n.closest('[data-i]');
   if(!b||!$('#txt').contains(b)){$('#sf').hidden=true;return}
-  lastSel=selParts(s);$('#sf').hidden=!lastSel.length});
+  lastSel=selParts(s);$('#sf').hidden=!lastSel.length;if(!lastSel.length)return;
+  $('#sf2').hidden=!(lastSel.length===1&&/^\p{L}{3,}$/u.test(lastSel[0].s));
+  const up=s.getRangeAt(0).getBoundingClientRect().top>innerHeight*.5;$('#sf').style.top=up?'calc(env(safe-area-inset-top,0px) + 66px)':'auto';$('#sf').style.bottom=up?'auto':'calc(env(safe-area-inset-bottom,0px) + 72px)'});
 $('#sf').onpointerdown=e=>e.preventDefault();
-$('#sf').onclick=async()=>{if(!lastSel||!lastSel.length)return;
+$('#sf1').onclick=async()=>{if(!lastSel||!lastSel.length)return;
   lastSel.forEach(p=>{if(!cur.fav.some(f=>f.i===p.i&&f.a===p.a&&f.b===p.b))cur.fav.push(p)});
   getSelection().removeAllRanges();$('#sf').hidden=true;lastSel.forEach(p=>repaint(p.i));renderFav();try{await put(cur)}catch(e){}};
 $('#q').oninput=()=>{const q=nz($('#q').value.trim()),r=$('#sr');r.innerHTML='';sres=[];if(q.length<2)return;let n=0;

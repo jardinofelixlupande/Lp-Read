@@ -11,5 +11,5 @@ document.querySelectorAll('#md button').forEach(b=>b.onclick=()=>{const i=cur&&t
 addEventListener('resize',()=>{if(cur)goTo(topIdx())});
 bind('#ff','ff');bind('#sz','sz',1);bind('#lh','lh',1);bind('#mr','mr',1);bind('#bgc','bg');
 $('#bgr').onclick=()=>{S.bg='';saveS();apply()};
-$('#zm').onclick=()=>{if(z.s>1.2)resetZ();else{const r=$('#bx').getBoundingClientRect();z.s=3;z.x=-r.width;z.y=-r.height;imT()}};
+$('#zm').onclick=()=>toggleZoom();
 $('#ic').onclick=()=>$('#iv').hidden=true;
