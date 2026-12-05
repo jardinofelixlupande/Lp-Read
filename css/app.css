@@ -86,3 +86,13 @@ mark{background:#e8b33a77;color:inherit;border-radius:3px}mark.q{background:#4a9
 .ti{display:block;width:100%;text-align:left;background:none;padding:11px 6px;border-radius:8px;font:inherit}
 .ti.l1{font-weight:800}.ti.l2{padding-left:20px;font-weight:700}.ti.l3{padding-left:36px;opacity:.85}
 .dw{text-decoration:underline dotted;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+
+/* Figuras no texto e visualizador */
+.fig{border:0;padding:0;margin:1.2em 0;display:block;text-align:center;cursor:zoom-in}
+.fig img{max-width:100%;height:auto;border-radius:8px;background:#fff;display:block;margin:auto}
+.fig span{display:block;font:600 .75em system-ui,sans-serif;opacity:.65;margin-top:6px;color:var(--fg)}
+.pg .fig img{max-height:58vh;width:auto}
+#iv .bx{display:flex;align-items:center;justify-content:center}
+#iv img{width:auto;max-width:100%;max-height:100%;transform-origin:center}
+#sf{display:flex;gap:8px;background:none;box-shadow:none;color:inherit;padding:0}
+#sf button{background:var(--ac);color:var(--bg);font-weight:600;box-shadow:0 4px 16px #0006}
