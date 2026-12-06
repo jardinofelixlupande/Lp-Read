@@ -145,3 +145,11 @@ button:active,.bk:active{filter:brightness(.9);transform:scale(.98)}
 #lib .h2{font-size:30px;margin:4px 0 12px}
 #lib p.s{font-size:15px;max-width:26ch;margin:0 auto 24px;line-height:1.45}
 #lib p.s::after{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--ac);opacity:.55;margin:20px auto 0}
+
+/* v1.0: botões redondos, seleção só no texto do livro */
+.top button,.lh button{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:none;flex:none}
+.top button:active,.lh button:active{transform:none;filter:none;background:rgba(127,127,127,.22)}
+#bk{margin-left:-6px}
+body{-webkit-user-select:none;user-select:none}
+#txt,#txt *{-webkit-user-select:text;user-select:text}
+input,textarea,select{-webkit-user-select:text;user-select:text}
