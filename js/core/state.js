@@ -10,7 +10,7 @@ const isDark=c=>lum(c)<.18;
 /* cor de fundo escolhida pelo leitor: o texto passa a ter sempre o melhor contraste (preto ou claro) */
 const pickText=bg=>{const L=lum(bg),d='#1c1a17',l='#f2ece0';return (L+.05)/(lum(d)+.05)>=(lum(l)+.05)/(L+.05)?d:l};
 /* no APK com edge-to-edge usa as margens do sistema; no resto (navegador, Android antigo) o sistema já reserva a barra */
-function insets(){const edge=Math.abs(screen.height-innerHeight)<12,r=document.documentElement.style;
+function insets(){if(!innerHeight)return;const edge=Math.abs(screen.height-innerHeight)<12,r=document.documentElement.style;
   r.setProperty('--sat',edge?'var(--safe-area-inset-top,env(safe-area-inset-top,0px))':'0px');
   r.setProperty('--sab',edge?'var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))':'0px')}
 /* a barra de estado acompanha a cor do cabeçalho */
