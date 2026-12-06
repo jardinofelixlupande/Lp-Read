@@ -13,11 +13,11 @@ $('#f').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!fi
       const pg=await pdf.getPage(n),H=pg.getViewport({scale:1}).height,tc=await pg.getTextContent(),lines=[];
       for(const i of tc.items){
         const y=i.transform[5];if(!i.str.trim()&&!lines.length)continue;
-        if(y<H*.06||y>H*.94)continue;
+        if(y<H*.02||y>H*.985)continue;
         const h=Math.hypot(i.transform[2],i.transform[3])||i.height,L=lines[lines.length-1];
         if(L&&Math.abs(L.y-y)<h*.4){L.t+=i.str;L.h=Math.max(L.h,h);L.xe=Math.max(L.xe,i.transform[4]+i.width);if(i.str.trim())L.segs.push({x:i.transform[4],xe:i.transform[4]+i.width})}
         else lines.push({y,h,t:i.str,x:i.transform[4],xe:i.transform[4]+i.width,segs:i.str.trim()?[{x:i.transform[4],xe:i.transform[4]+i.width}]:[]})}
-      let ls=lines.filter(l=>l.t.trim()&&!/^\s*\d+\s*$/.test(l.t));
+      let ls=lines.filter(l=>l.t.trim()&&!(/^\s*\d+\s*$/.test(l.t)&&(l.y<H*.1||l.y>H*.9)));
       ls.forEach(l=>hs.push(l.h));
       const ops=await pg.getOperatorList(),O=pdfjsLib.OPS,W=pg.getViewport({scale:1}).width,bx=[];
       const mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
@@ -35,7 +35,10 @@ $('#f').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!fi
         for(const r of bx){const sc=Math.min(5,Math.max(2,1800/(r[2]-r[0]))),v0=pg.getViewport({scale:sc}),q=v0.convertToViewportRectangle(r),x=Math.max(0,Math.min(q[0],q[2])-8),y=Math.max(0,Math.min(q[1],q[3])-8),
             w=Math.min(v0.width-x,Math.abs(q[2]-q[0])+16),h=Math.min(v0.height-y,Math.abs(q[3]-q[1])+16),k=document.createElement('canvas');
           k.width=Math.round(w);k.height=Math.round(h);await pg.render({canvasContext:k.getContext('2d'),viewport:pg.getViewport({scale:sc,offsetX:-x,offsetY:-y})}).promise;imgs.push({src:k.toDataURL('image/jpeg',.92),cy:(r[1]+r[3])/2,lb:r[4]})}}
-      pages.push({n,ls,imgs,W,ml:marg(ls),mx:Math.max(0,...ls.map(l=>l.xe))})}
+      pages.push({n,ls,imgs,W,H,ml:marg(ls),mx:Math.max(0,...ls.map(l=>l.xe))})}
+    const ec=new Map(),edge=(p,l)=>l.y<p.H*.1||l.y>p.H*.9;
+    pages.forEach(p=>{const s=new Set();p.ls.forEach(l=>{if(edge(p,l)){const k=nzs(l.t);if(k&&!s.has(k)){s.add(k);ec.set(k,(ec.get(k)||0)+1)}}})});
+    const lim=Math.max(3,pages.length*.05);pages.forEach(p=>{p.ls=p.ls.filter(l=>!(edge(p,l)&&(ec.get(nzs(l.t))||0)>=lim))});
     hs.sort((x,y)=>x-y);const med=hs[Math.floor(hs.length/2)]||10,blocks=buildBlocks(pages,ol,med);
     if(blocks.length<3)throw new Error('Pouco texto encontrado. O PDF pode ser escaneado.');
     const b={id:'b'+Date.now(),title:file.name.replace(/\.pdf$/i,''),blocks,pos:0,n:blocks.length,fav:[],t:Date.now()};
