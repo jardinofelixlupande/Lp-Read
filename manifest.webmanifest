@@ -1,6 +1,6 @@
 {
- "name": "LPRead – Teu livro. Teu jeito",
- "short_name": "LPRead",
+ "name": "DMRead – Teu livro. Teu jeito",
+ "short_name": "DMRead",
  "description": "Leitor de PDF com texto reflowable.",
  "lang": "pt",
  "start_url": "./",

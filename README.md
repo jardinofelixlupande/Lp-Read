@@ -1,4 +1,4 @@
-# LPRead – Teu livro. Teu jeito
+# DMRead – Teu livro. Teu jeito
 
 Leitor de PDF que transforma o livro em texto corrido, com fonte, tema, páginas, busca, favoritos e imagens recortadas.
 
@@ -27,6 +27,11 @@ O app precisa estar em HTTPS para instalar. Opções sem computador:
 
 Depois, no Chrome: menu → **Instalar app**. Abra uma vez com internet para o modo offline funcionar.
 Ao mudar qualquer arquivo, aumente `V` em `sw.js`.
+
+## Gerar o APK (GitHub Actions)
+1. Suba também `package.json`, `capacitor.config.json`, `.gitignore`, a pasta `android-res/` e `.github/workflows/apk.yml`.
+2. Em Settings → Secrets and variables → Actions, crie o segredo `KEYSTORE_B64` com o conteúdo do arquivo da chave (guarde-a em segredo e não a suba ao repositório).
+3. Em Actions → Gerar APK → Run workflow. No fim, o APK fica em Releases.
 
 ## Firebase (backup)
 1. Crie o projeto, ative **Authentication (Google)**, **Firestore** e **Storage**.
