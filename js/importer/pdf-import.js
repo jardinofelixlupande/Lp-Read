@@ -7,6 +7,8 @@ $('#f').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!fi
   try{
     const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
     const ol=await readOutline(pdf);
+    let cover='';try{const p1=await pdf.getPage(1),v1=p1.getViewport({scale:1}),vp=p1.getViewport({scale:220/v1.width}),cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+      await p1.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;cover=cv.toDataURL('image/jpeg',.72)}catch(e){}
     const pages=[],hs=[];
     for(let n=1;n<=pdf.numPages;n++){
       m.textContent='Processando página '+n+' de '+pdf.numPages+'…';
@@ -41,7 +43,7 @@ $('#f').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!fi
     const lim=Math.max(3,pages.length*.05);pages.forEach(p=>{p.ls=p.ls.filter(l=>!(edge(p,l)&&(ec.get(nzs(l.t))||0)>=lim))});
     hs.sort((x,y)=>x-y);const med=hs[Math.floor(hs.length/2)]||10,blocks=buildBlocks(pages,ol,med);
     if(blocks.length<3)throw new Error('Pouco texto encontrado. O PDF pode ser escaneado.');
-    const b={id:'b'+Date.now(),title:file.name.replace(/\.pdf$/i,''),blocks,pos:0,n:blocks.length,fav:[],t:Date.now()};
-    try{await put(b)}catch(e){}Cloud.pushBook(b);
+    const b={id:'b'+Date.now(),title:file.name.replace(/\.pdf$/i,''),blocks,cover,pos:0,n:blocks.length,fav:[],t:Date.now()};
+    try{await putContent(b);await put(b)}catch(e){}Cloud.pushBook(b);
     m.textContent='';await renderLib();openBook(b)
   }catch(err){m.textContent='Não foi possível importar: '+err.message}};
