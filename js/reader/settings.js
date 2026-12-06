@@ -1,7 +1,5 @@
-/* LPRead – Painéis e configurações de leitura */
+/* DMRead – Painéis e configurações de leitura */
 /* configurações */
-const closeSheets=()=>{document.querySelectorAll('#sh,#fs,#ss,#mn,#ts,#wd,#vc').forEach(s=>s.hidden=true);document.documentElement.classList.remove('sh')};
-const openSheet=id=>{closeSheets();$(id).hidden=false;document.documentElement.classList.add('sh')};
 $('#aa').onclick=()=>openSheet('#sh');$('#fa').onclick=()=>openSheet('#fs');
 $('#sb').onclick=()=>{openSheet('#ss');$('#q').focus()};
 document.querySelectorAll('.cl').forEach(b=>b.onclick=closeSheets);
@@ -12,4 +10,4 @@ addEventListener('resize',()=>{if(cur)goTo(topIdx())});
 bind('#ff','ff');bind('#sz','sz',1);bind('#lh','lh',1);bind('#mr','mr',1);bind('#bgc','bg');
 $('#bgr').onclick=()=>{S.bg='';saveS();apply()};
 $('#zm').onclick=()=>toggleZoom();
-$('#ic').onclick=()=>$('#iv').hidden=true;
+$('#ic').onclick=()=>Nav.back();

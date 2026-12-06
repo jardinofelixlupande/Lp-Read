@@ -1,18 +1,28 @@
-/* LPRead – Palavras difíceis: sublinhado pontilhado, significado, "já conheço" e vocabulário */
+/* DMRead – Palavras difíceis: dicionário embutido (data/dict-pt.txt), sublinhado pontilhado, significado, "já conheço" e vocabulário */
 const dn=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const DIDX=new Map(),DENT=new Map();
-(function(){const V=w=>{const v=[w,w+'s',w+'es'];
+const DIDX=new Map(),DENT=new Map(),DINFO={n:0,bad:0};let DREADY=false;
+const variants=w=>{const v=[w,w+'s',w+'es'];
   if(w.endsWith('o'))v.push(w.slice(0,-1)+'a',w.slice(0,-1)+'os',w.slice(0,-1)+'as');
   if(w.endsWith('ao'))v.push(w.slice(0,-2)+'oes',w.slice(0,-2)+'aes');
   if(w.endsWith('l'))v.push(w.slice(0,-1)+'is');
   if(w.endsWith('m'))v.push(w.slice(0,-1)+'ns');
   if(w.endsWith('or'))v.push(w+'a',w+'as');return v};
-  for(const k in DICT_PT){const first=k.split('/')[0];DENT.set(first,DICT_PT[k]);
-    k.split('/').forEach(a=>V(dn(a)).forEach(f=>{if(!DIDX.has(f))DIDX.set(f,first)}))}})();
+/* uma linha por palavra: uma linha com erro é ignorada e não estraga as outras */
+function parseDict(txt){txt.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||line[0]==='#')return;
+  const [k,d,s]=line.split('|').map(x=>x.trim());if(!k||!d){DINFO.bad++;return}
+  const first=k.split('/')[0].trim();if(DENT.has(first))return;DENT.set(first,d+(s?' | '+s:''));DINFO.n++;
+  k.split('/').forEach(a=>{a=dn(a.trim()).replace(/\s+/g,' ');(a.includes(' ')?[a]:variants(a)).forEach(f=>{if(!DIDX.has(f))DIDX.set(f,first)})})});DREADY=true}
+async function loadDict(){try{const r=await fetch('data/dict-pt.txt');if(!r.ok)throw 0;parseDict(await r.text());repaintAll()}catch(e){}}
 const skipW=w=>S.known.includes(w)||S.vocab.some(v=>v.w===w);
-function dictRanges(t,R){if(!S.dw)return[];const out=[],re=/\p{L}+/gu;let m;
-  while((m=re.exec(t))){const key=DIDX.get(dn(m[0]));if(!key||skipW(key))continue;
-    const a=m.index,b=a+m[0].length;if(R.some(r=>a<r[1]&&b>r[0]))continue;out.push([a,b,'d',key])}
+/* percorre as palavras do parágrafo; tenta primeiro expressões de até 4 palavras */
+function dictRanges(t,R){if(!S.dw||!DREADY)return[];const tk=[],re=/\p{L}+/gu,out=[];let m;
+  while((m=re.exec(t)))tk.push([m.index,m.index+m[0].length,dn(m[0])]);
+  for(let i=0;i<tk.length;i++){let hit=null;
+    for(let n=Math.min(4,tk.length-i);n>=1&&!hit;n--){
+      if(n>1&&!tk.slice(i+1,i+n).every((x,j)=>/^\s+$/.test(t.slice(tk[i+j][1],x[0]))))continue;
+      const key=DIDX.get(tk.slice(i,i+n).map(x=>x[2]).join(' '));if(key)hit=[n,key]}
+    if(!hit)continue;const a=tk[i][0],b=tk[i+hit[0]-1][1];i+=hit[0]-1;
+    if(skipW(hit[1])||R.some(r=>a<r[1]&&b>r[0]))continue;out.push([a,b,'d',hit[1]])}
   return out}
 const repaintAll=()=>{if(cur)cur.blocks.forEach((k,i)=>repaint(i))};
 let wcur=null;

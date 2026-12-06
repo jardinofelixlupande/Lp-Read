@@ -1,4 +1,4 @@
-/* LPRead – Visualizador de imagem: ajustado ao ecrã, pinça, duplo toque e limites (não se perde) */
+/* DMRead – Visualizador de imagem: ajustado ao ecrã, pinça, duplo toque e limites (não se perde) */
 const z={s:1,x:0,y:0},pts=new Map();let d0=1,s0=1,lastTap=0;
 const bxe=$('#bx'),imv=$('#im');
 const imT=()=>{const W=bxe.clientWidth,H=bxe.clientHeight,mx=Math.max(0,(imv.offsetWidth*z.s-W)/2),my=Math.max(0,(imv.offsetHeight*z.s-H)/2);

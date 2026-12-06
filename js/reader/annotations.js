@@ -1,4 +1,4 @@
-/* LPRead – Destaques, seleção e busca */
+/* DMRead – Destaques, seleção e busca */
 /* destaques, favoritos de trecho e busca */
 let hq=null,lastSel=null;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');

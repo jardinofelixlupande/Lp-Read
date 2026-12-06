@@ -1,4 +1,4 @@
-/* LPRead – Voltar, navegar na busca, alinhamento */
+/* DMRead – Voltar, navegar na busca, alinhamento */
 /* v3: seleção por trechos, voltar, navegar na busca, zoom, alinhamento */
 let sres=[],sq='',sk=0,back=null;
 function selParts(s){if(!s.rangeCount)return[];const r=s.getRangeAt(0),ch=$('#txt').children,out=[];
