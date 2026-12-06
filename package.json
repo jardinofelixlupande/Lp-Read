@@ -5,7 +5,9 @@
  "dependencies": {
   "@capacitor/core": "^8.0.0",
   "@capacitor/android": "^8.0.0",
-  "pdfjs-dist": "3.11.174"
+  "pdfjs-dist": "3.11.174",
+  "@capacitor/app": "^8.0.0",
+  "@capacitor/status-bar": "^8.0.0"
  },
  "devDependencies": {
   "@capacitor/cli": "^8.0.0"

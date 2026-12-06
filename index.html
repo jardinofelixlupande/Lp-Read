@@ -30,6 +30,7 @@
 </div>
 
   <div id="scrim" hidden></div>
+<div id="toast" hidden></div>
 <div id="sh" hidden>
     <div class="row" id="th">
       <button data-t="auto">Auto</button><button data-t="light">Claro</button><button data-t="dark">Escuro</button><button data-t="sepia">Sépia</button>
@@ -42,7 +43,7 @@
     <label><span>Tamanho</span><input id="sz" type="range" min="14" max="34" step="1"></label>
     <label><span>Espaço</span><input id="lh" type="range" min="1.3" max="2.3" step=".05"></label>
     <label><span>Margens</span><input id="mr" type="range" min="8" max="44" step="2"></label>
-    <label><span>Cor de fundo</span><input id="bgc" type="color"><button id="bgr">Padrão</button></label>
+    <label><span>Fundo da leitura</span><input id="bgc" type="color"><button id="bgr">Padrão</button></label>
     <button class="cl">Fechar</button>
   </div>
 
@@ -52,7 +53,6 @@
   <button class="mi" id="mi-fav">Favoritos</button>
   <button class="mi" id="mi-voc">Meu vocabulário</button>
   <label class="mi sel">Palavras difíceis<select id="dwt"><option value="1">Sublinhar</option><option value="0">Não sublinhar</option></select></label>
-  <button class="mi" id="mi-rep">Repor palavras “já conheço”</button>
   <button class="mi" id="mi-exp">Exportar backup (ficheiro)</button>
   <label class="mi" for="bkf">Importar backup</label><input id="bkf" type="file" accept="application/json,.json" hidden>
   <p id="cu" style="opacity:.8;margin:10px 0 0"></p>
@@ -61,10 +61,10 @@
   <label class="mi sel">Limite de livros<select id="mx"><option value="3">3 livros</option><option value="5">5 livros</option><option value="10">10 livros</option><option value="20">20 livros</option><option value="50">50 livros</option><option value="0">Sem limite</option></select></label>
   <p id="dst" style="opacity:.6;font-size:.85em;margin:10px 0 0"></p>
   <p id="mst" style="opacity:.8;margin:8px 0 0"></p>
-  <p style="opacity:.5;font-size:.8em;margin:6px 0 0">DMRead v13</p>
+  <p style="opacity:.5;font-size:.8em;margin:6px 0 0">DMRead v14</p>
   <button class="cl">Fechar</button>
 </div>
-<div id="wd" hidden><b id="wt" style="font:800 24px var(--ff)"></b><p id="wdf" style="margin:8px 0;line-height:1.45"></p><p id="wsy" style="opacity:.8;margin:0 0 6px"></p><p id="wcx" style="opacity:.7;font:italic .95em var(--ff);margin:6px 0 14px"></p><div class="row"><button id="wk">Já conheço</button><button id="ws">Guardar</button></div><button class="cl">Fechar</button></div>
+<div id="wd" hidden><b id="wt" style="font:800 24px var(--ff)"></b><p id="wdf" style="margin:8px 0;line-height:1.45"></p><p id="wsy" style="opacity:.8;margin:0 0 6px"></p><p id="wcx" style="opacity:.7;font:italic .95em var(--ff);margin:6px 0 14px"></p><button id="ws" class="primary">Guardar</button><button class="cl">Fechar</button></div>
 <div id="vc" hidden><b>Meu vocabulário</b><div id="vl"></div><button class="cl">Fechar</button></div>
 <div id="ts" hidden><b>Sumário</b><div id="tl"></div><button class="cl">Fechar</button></div>
 <div id="rd" hidden>
