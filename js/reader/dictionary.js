@@ -10,10 +10,11 @@ const variants=w=>{const v=[w,w+'s',w+'es'];
 /* uma linha por palavra: uma linha com erro é ignorada e não estraga as outras */
 function parseDict(txt){txt.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||line[0]==='#')return;
   const [k,d,s]=line.split('|').map(x=>x.trim());if(!k||!d){DINFO.bad++;return}
+  if(/^palavra(\/variante)?$/i.test(k)&&/^defini/i.test(d))return;   // linha-modelo, não é uma entrada
   const first=k.split('/')[0].trim();if(DENT.has(first))return;DENT.set(first,d+(s?' | '+s:''));DINFO.n++;
   k.split('/').forEach(a=>{a=dn(a.trim()).replace(/\s+/g,' ');(a.includes(' ')?[a]:variants(a)).forEach(f=>{if(!DIDX.has(f))DIDX.set(f,first)})})});DREADY=true}
 async function loadDict(){try{const r=await fetch('data/dict-pt.txt');if(!r.ok)throw 0;parseDict(await r.text());repaintAll()}catch(e){}}
-const skipW=w=>S.known.includes(w)||S.vocab.some(v=>v.w===w);
+const skipW=w=>S.vocab.some(v=>v.w===w);
 /* percorre as palavras do parágrafo; tenta primeiro expressões de até 4 palavras */
 function dictRanges(t,R){if(!S.dw||!DREADY)return[];const tk=[],re=/\p{L}+/gu,out=[];let m;
   while((m=re.exec(t)))tk.push([m.index,m.index+m[0].length,dn(m[0])]);
@@ -24,13 +25,12 @@ function dictRanges(t,R){if(!S.dw||!DREADY)return[];const tk=[],re=/\p{L}+/gu,ou
     if(!hit)continue;const a=tk[i][0],b=tk[i+hit[0]-1][1];i+=hit[0]-1;
     if(skipW(hit[1])||R.some(r=>a<r[1]&&b>r[0]))continue;out.push([a,b,'d',hit[1]])}
   return out}
-const repaintAll=()=>{if(cur)cur.blocks.forEach((k,i)=>repaint(i))};
+const repaintAll=()=>{if(cur)for(let i=WIN.a;i<WIN.b;i++)repaint(i)};
 let wcur=null;
 function openWord(el){const key=el.dataset.w,[d,s]=DENT.get(key).split(' | '),b=el.closest('[data-i]'),i=+b.dataset.i,t=cur.blocks[i].t,
     a=Math.max(0,t.indexOf(el.textContent)),ctx=(a>60?'…':'')+t.slice(Math.max(0,a-60),a+el.textContent.length+60)+'…';
   wcur={key,ctx,d:''};$('#wt').textContent=key;$('#wdf').textContent=d;$('#wsy').textContent=s?'Sinónimo: '+s:'';$('#wcx').textContent=ctx;openSheet('#wd')}
 const afterWord=()=>{closeSheets();repaintAll()};
-$('#wk').onclick=()=>{S.known.push(wcur.key);saveS();afterWord()};
 $('#ws').onclick=()=>{if(!S.vocab.some(v=>v.w===wcur.key))S.vocab.push({w:wcur.key,c:wcur.ctx,d:wcur.d||'',t:Date.now()});saveS();afterWord()};
 function openVocab(){const l=$('#vl');l.innerHTML=S.vocab.length?'':'<p style="opacity:.7">Ainda não guardou nenhuma palavra. Toque numa palavra sublinhada e escolha Guardar.</p>';
   S.vocab.slice().reverse().forEach(v=>{const d=document.createElement('div'),[df,sy]=(DENT.get(v.w)||v.d||'').split(' | ');d.className='fv';d.style.flexDirection='column';d.style.alignItems='stretch';
@@ -40,7 +40,6 @@ function openVocab(){const l=$('#vl');l.innerHTML=S.vocab.length?'':'<p style="o
   openSheet('#vc')}
 $('#mi-voc').onclick=openVocab;
 $('#dwt').onchange=()=>{S.dw=+$('#dwt').value;saveS();repaintAll()};
-$('#mi-rep').onclick=()=>{S.known=[];saveS();repaintAll();$('#mst').textContent='Palavras “já conheço” repostas.'};
 
 /* Significado de qualquer palavra: Dicionário Aberto (online, domínio público), com cache no aparelho */
 async function lookup(w){const k='dc_'+dn(w);try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c)return c}catch(e){}

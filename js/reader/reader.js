@@ -1,38 +1,59 @@
-/* DMRead – Leitor: abrir e fechar o livro, posição, rolagem e páginas (deslizar uma de cada vez) */
-const paged=()=>S.mode==='pages';
-let pg=0,tm;const sw={arm:false,on:false,x0:0,y0:0,dx:0,t0:0,id:0,end:0};
+/* DMRead – Leitor. Só uma "janela" do livro (≈100 blocos) fica no ecrã: abre depressa e não pesa.
+   A posição é sempre o índice do bloco no livro; páginas por deslize viram exatamente uma de cada vez. */
+const paged=()=>S.mode==='pages',CH=100,OFF=72;
+let WIN={a:0,b:0},pg=0,tm,loading=false;const sw={arm:false,on:false,x0:0,y0:0,dx:0,t0:0,id:0,end:0};
 const strideW=()=>$('#sc').clientWidth;
 const pageCount=()=>Math.max(1,Math.round(($('#txt').scrollWidth+2*S.mr)/strideW()));
-function openBook(b){cur=b;hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();
+const padT=()=>parseFloat(getComputedStyle($('#sc')).paddingTop)||0;
+const blockEl=i=>i>=WIN.a&&i<WIN.b?$('#txt').children[i-WIN.a]:null;
+function mkBlock(i){const k=cur.blocks[i],e=document.createElement(k.k==='f'?'figure':k.k==='h'?'h'+(k.lv||2):'p');e.dataset.i=i;
+  if(k.k==='f'){e.className='fig';const im=new Image();im.src=k.src;im.loading='lazy';im.alt=k.lb||'Figura';
+    const cp=document.createElement('span');cp.textContent=(k.lb||'Figura')+' · p. '+k.n+' · toque para ampliar';e.append(im,cp);
+    e.onclick=ev=>{ev.stopPropagation();$('#im').src=k.src;resetZ();$('#iv').hidden=false;Nav.push('viewer',()=>{$('#iv').hidden=true})}}
+  else paint(e,k,i);return e}
+function fill(a,b){WIN={a,b};const f=document.createDocumentFragment();for(let i=a;i<b;i++)f.append(mkBlock(i));$('#txt').replaceChildren(f)}
+function winFor(i){const n=cur.n;if(paged())return[i,Math.min(n,i+CH)];const a=Math.max(0,i-30);return[a,Math.min(n,Math.max(a+CH,i+1))]}
+async function openBook(meta){const m=$('#msg');m.textContent='A abrir…';const old=!!meta.blocks;let b=null;
+  try{b=await ensureContent(meta)}catch(e){}
+  if(!b||!b.blocks){m.textContent='Não foi possível abrir este livro. Importe-o de novo.';return}
+  m.textContent='';if(old){try{await putContent(b);await put(b)}catch(e){}}
+  cur=b;hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();
   $('#lib').hidden=true;$('#rd').hidden=false;$('#tt').textContent=cleanTitle(b.title);
-  const c=$('#txt');c.innerHTML='';
-  b.blocks.forEach((k,i)=>{const e=document.createElement(k.k==='f'?'figure':k.k==='h'?'h'+(k.lv||2):'p');e.dataset.i=i;
-    if(k.k==='f'){e.className='fig';const im=new Image();im.src=k.src;im.loading='lazy';im.alt=k.lb||'Figura';
-      const cp=document.createElement('span');cp.textContent=(k.lb||'Figura')+' · p. '+k.n+' · toque para ampliar';e.append(im,cp);
-      e.onclick=ev=>{ev.stopPropagation();$('#im').src=k.src;resetZ();$('#iv').hidden=false;Nav.push('viewer',()=>{$('#iv').hidden=true})}}
-    else paint(e,k,i);c.append(e)});
-  Nav.push('reader',closeBook);
+  Nav.push('reader',closeBook);WIN={a:0,b:0};
   requestAnimationFrame(()=>{goTo(b.pos);prog()});renderFav()}
-async function closeBook(){try{await put(cur)}catch(e){}cur=null;hideSheets();$('#iv').hidden=true;$('#rd').hidden=true;$('#lib').hidden=false;renderLib()}
-function topIdx(){const ch=$('#txt').children,p=paged(),y=p?pg*strideW()-2:$('#sc').scrollTop+80;let lo=0,hi=ch.length-1;
-  while(lo<hi){const m=(lo+hi)>>1;(p?ch[m].offsetLeft:ch[m].offsetTop)<y?lo=m+1:hi=m}return lo}
+async function closeBook(){clearTimeout(tm);try{await put(cur)}catch(e){}cur=null;WIN={a:0,b:0};$('#txt').replaceChildren();hideSheets();$('#iv').hidden=true;$('#rd').hidden=true;$('#lib').hidden=false;renderLib()}
+function topIdx(){const ch=$('#txt').children,p=paged();if(!ch.length)return WIN.a;
+  const y=p?pg*strideW()-2:$('#sc').scrollTop-padT()+OFF;let lo=0,hi=ch.length-1;
+  while(lo<hi){const m=(lo+hi)>>1;(p?ch[m].offsetLeft:ch[m].offsetTop)<y?lo=m+1:hi=m}return WIN.a+lo}
 const save=()=>{clearTimeout(tm);tm=setTimeout(async()=>{if(cur)try{await put(cur)}catch(e){}},400)};
-function setPage(n,anim=true){const t=$('#txt');pg=Math.max(0,Math.min(n,pageCount()-1));
-  t.style.transition=anim?'transform .28s cubic-bezier(.2,.8,.2,1)':'none';t.style.transform='translateX('+(-pg*strideW())+'px)';
-  if(cur){cur.pos=topIdx();prog();save();if(back!=null&&Date.now()-jumpAt>900)clearBack()}}
-function goTo(i){const e=$('#txt').children[i],sc=$('#sc'),t=$('#txt');if(!e)return;
-  if(paged()){sc.scrollTop=0;setPage(Math.floor((e.offsetLeft+2)/strideW()),false)}
-  else{t.style.transition='none';t.style.transform='';sc.scrollLeft=0;sc.scrollTop=e.offsetTop-80}}
-function prog(){if(!cur)return;const p=Math.round(cur.pos/Math.max(1,cur.n-1)*100);
-  $('#pb').style.width=p+'%';$('#pc').textContent=(paged()?'p. '+(pg+1)+'/'+pageCount()+' · ':'')+p+'%'}
-$('#sc').addEventListener('scroll',()=>{const sc=$('#sc');if(paged()){if(sc.scrollLeft)sc.scrollLeft=0;return}if(!cur)return;cur.pos=topIdx();prog();save()},{passive:true});
-/* deslizar: segue o dedo e, ao soltar, vira exatamente uma página (nunca várias) */
+function after(){if(!cur)return;cur.pos=topIdx();prog();save();if(back!=null&&Date.now()-jumpAt>900)clearBack()}
+function place(n,anim){const t=$('#txt');pg=n;t.style.transition=anim?'transform .28s cubic-bezier(.2,.8,.2,1)':'none';t.style.transform='translateX('+(-n*strideW())+'px)'}
+function setPage(n,anim=true){if(!cur)return;const last=pageCount()-1;
+  if(n>last){if(WIN.b<cur.n){fill(WIN.b,Math.min(cur.n,WIN.b+CH));place(0,false);return after()}n=last}
+  if(n<0){if(WIN.a>0){fill(Math.max(0,WIN.a-CH),WIN.a);place(pageCount()-1,false);return after()}n=0}
+  place(n,anim);after()}
+function goTo(i){if(!cur)return;i=Math.max(0,Math.min(i,cur.n-1));if(!blockEl(i))fill(...winFor(i));
+  const e=blockEl(i),sc=$('#sc'),t=$('#txt');
+  if(paged()){sc.scrollTop=0;place(Math.floor((e.offsetLeft+2)/strideW()),false);after()}
+  else{t.style.transition='none';t.style.transform='';sc.scrollLeft=0;sc.scrollTop=padT()+e.offsetTop-OFF}}
+function prog(){if(!cur)return;const p=Math.round(cur.pos/Math.max(1,cur.n-1)*100);$('#pb').style.width=p+'%';$('#pc').textContent=p+'%'}
+/* rolagem: acrescenta/retira blocos nas pontas sem saltos */
+function more(dir){if(loading||!cur)return;const sc=$('#sc'),t=$('#txt');let did=false;
+  if(dir>0&&WIN.b<cur.n){const nb=Math.min(cur.n,WIN.b+50),f=document.createDocumentFragment();for(let i=WIN.b;i<nb;i++)f.append(mkBlock(i));t.append(f);WIN.b=nb;did=true;
+    if(WIN.b-WIN.a>CH*3){const rm=WIN.b-WIN.a-CH*2,h0=t.offsetHeight;for(let j=0;j<rm;j++)t.firstChild.remove();WIN.a+=rm;sc.scrollTop-=h0-t.offsetHeight}}
+  else if(dir<0&&WIN.a>0){const na=Math.max(0,WIN.a-50),f=document.createDocumentFragment();for(let i=na;i<WIN.a;i++)f.append(mkBlock(i));const h0=t.offsetHeight;t.prepend(f);sc.scrollTop+=t.offsetHeight-h0;WIN.a=na;did=true;
+    if(WIN.b-WIN.a>CH*3){const rm=WIN.b-WIN.a-CH*2;for(let j=0;j<rm;j++)t.lastChild.remove();WIN.b-=rm}}
+  if(did){loading=true;requestAnimationFrame(()=>loading=false)}}
+$('#sc').addEventListener('scroll',()=>{const sc=$('#sc');if(paged()){if(sc.scrollLeft)sc.scrollLeft=0;return}if(!cur)return;
+  if(!loading){if(sc.scrollTop+sc.clientHeight*2.5>sc.scrollHeight)more(1);else if(sc.scrollTop<sc.clientHeight*1.5)more(-1)}
+  cur.pos=topIdx();prog();save()},{passive:true});
+/* deslizar: segue o dedo e, ao soltar, vira exatamente uma página */
 $('#sc').addEventListener('pointerdown',e=>{if(!paged()||!cur)return;Object.assign(sw,{arm:true,on:false,x0:e.clientX,y0:e.clientY,t0:Date.now(),id:e.pointerId,dx:0})});
 $('#sc').addEventListener('pointermove',e=>{if(!sw.arm||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x0,dy=e.clientY-sw.y0;
   if(!sw.on){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.4&&!getSelection().toString()){sw.on=true;$('#txt').style.transition='none'}else return}
-  sw.dx=dx;const last=pageCount()-1,off=(pg===0&&dx>0)||(pg>=last&&dx<0)?dx*.3:dx;$('#txt').style.transform='translateX('+(-pg*strideW()+off)+'px)'});
-const swEnd=e=>{if(!sw.arm)return;sw.arm=false;if(!sw.on)return;sw.on=false;sw.end=Date.now();
-  const fast=Math.abs(sw.dx)/(Date.now()-sw.t0+1)>.4,n=Math.abs(sw.dx)>strideW()*.18||fast?pg+(sw.dx<0?1:-1):pg;setPage(n)};
+  sw.dx=dx;const edge=(pg===0&&WIN.a===0&&dx>0)||(pg>=pageCount()-1&&WIN.b>=cur.n&&dx<0);$('#txt').style.transform='translateX('+(-pg*strideW()+(edge?dx*.3:dx))+'px)'});
+const swEnd=()=>{if(!sw.arm)return;sw.arm=false;if(!sw.on)return;sw.on=false;sw.end=Date.now();
+  const fast=Math.abs(sw.dx)/(Date.now()-sw.t0+1)>.4;setPage(Math.abs(sw.dx)>strideW()*.18||fast?pg+(sw.dx<0?1:-1):pg)};
 $('#sc').addEventListener('pointerup',swEnd);$('#sc').addEventListener('pointercancel',swEnd);
 $('#sc').onclick=ev=>{if(Date.now()-sw.end<350||getSelection().toString().trim())return;
   const dw=ev.target.closest&&ev.target.closest('.dw');if(dw){openWord(dw);return}
