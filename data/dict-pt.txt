@@ -1,0 +1,280 @@
+# DMRead – dicionário embutido. Uma palavra por linha:  palavra/variante | definição | sinónimo
+# Linhas com erro são ignoradas (não estragam o resto). Pode acrescentar à vontade, em qualquer ordem.
+à revelia|sem conhecimento ou consentimento da pessoa envolvida|às escondidas
+abissal|imensamente profundo; que parece não ter fundo|insondável
+abnegação|renúncia aos próprios interesses em favor de outros|sacrifício, altruísmo
+absurdo|aquilo que contraria a lógica ou parece destituído de sentido|ilógico
+acédia|estado de apatia, desânimo ou indiferença, sobretudo espiritual|torpor
+acinte|intenção deliberada de provocar ou ofender|provocação
+acuidade|capacidade de perceber com precisão|agudeza, perspicácia
+adversidade|situação difícil ou infeliz|infortúnio, dificuldade
+alegoria|representação de uma ideia abstrata por imagens ou elementos concretos|simbolismo
+alheamento|estado de quem está distraído ou desligado do que o rodeia|abstração
+alienação|perda de contacto com a realidade ou consigo mesmo|distanciamento
+alteridade|condição de ser outro ou diferente|diferença
+altruísmo|preocupação desinteressada com o bem dos outros|generosidade
+alvorada|primeira claridade do dia; começo de algo|amanhecer
+amargor|sensação ou sentimento de amargura|azedume
+ambivalência|existência de sentimentos ou atitudes opostas ao mesmo tempo|ambiguidade
+anacrónico/anacrônico|fora do seu tempo|ultrapassado
+anacronismo|erro de situar algo numa época a que não pertence|deslocamento temporal
+anagnórise|momento narrativo em que uma personagem reconhece uma verdade ou identidade decisiva|reconhecimento
+anatomia|estudo da estrutura dos seres vivos e das suas partes|morfologia
+anódino|que não causa dor ou conflito; sem interesse ou força|inofensivo, insípido
+ânsia|desejo intenso ou inquietação|anseio
+antagonismo|oposição entre pessoas ou ideias|rivalidade
+antagonista|personagem ou força que se opõe ao protagonista|opositor
+apatia|falta de interesse, ânimo ou reação|indiferença
+apócrifo|cuja autenticidade é duvidosa ou falsa|atribuído, duvidoso
+aporia/aporía|dificuldade lógica ou filosófica aparentemente sem saída|impasse
+apoteose|momento de maior grandeza ou glorificação|auge
+arbitrário|que depende só da vontade de alguém, sem regra ou justiça|caprichoso
+ardil|estratégia usada para enganar ou alcançar algo|artimanha
+ardor|intensidade de sentimento, paixão ou entusiasmo|fervor
+arroubo|entusiasmo ou emoção intensa e súbita|arrebatamento
+ascetismo|vida de privações voluntárias, em busca de elevação espiritual|austeridade
+assaz|em quantidade ou grau suficiente; bastante|suficientemente
+assombro|admiração ou espanto muito grandes|estupefação
+astrofísica|ramo da astronomia que aplica a física ao estudo dos astros e do universo|física astronómica
+ataraxia|estado de serenidade e ausência de perturbação|imperturbabilidade
+atração|força ou sentimento que aproxima pessoas ou coisas|fascínio
+atribulação|sofrimento ou preocupação intensa|tormento
+audácia|coragem de arriscar|ousadia
+austero|rígido, sem luxo nem enfeites|sóbrio, severo
+autonomia|capacidade de decidir por si mesmo|independência
+axioma|proposição aceite como ponto de partida de um sistema de raciocínio|princípio
+banal|sem originalidade, comum|trivial
+beatitude|estado de felicidade serena e profunda|bem-aventurança
+benevolência|vontade de fazer o bem aos outros|bondade
+biodiversidade|variedade de seres vivos num ambiente ou no planeta|diversidade biológica
+bravata|ameaça ou gabarolice sem substância|fanfarronice
+candura|pureza, sinceridade e ingenuidade|inocência
+catábase|descida simbólica ou narrativa ao mundo subterrâneo ou dos mortos|descensus
+catalisador|substância que altera a velocidade de uma reação química sem ser consumida no processo|acelerador
+catarse|libertação emocional que traz alívio|purificação
+causalidade|relação entre uma causa e o efeito que dela resulta|nexo causal
+ceticismo/cepticismo|tendência a duvidar de tudo|dúvida
+cínico|que mostra desprezo por valores e sinceridade|descarado
+circunspeto/circunspecto|sério, reservado e prudente|sensato
+clímax|momento de maior tensão ou intensidade numa narrativa|auge
+coerção|uso de força ou pressão para obrigar|imposição
+cognição|conjunto de processos mentais ligados ao conhecimento|processamento mental
+complacente|que tolera ou perdoa com demasiada facilidade|indulgente
+concomitante|que ocorre ao mesmo tempo que outra coisa|simultâneo
+conformismo|aceitação passiva da situação ou das regras|passividade
+conjetura/conjectura|ideia formulada sem prova suficiente|hipótese
+consciente|que tem perceção de si e do que o rodeia|ciente
+consenso|acordo geral entre várias pessoas|concordância
+consubstanciar|reunir ou representar numa só realidade; concretizar|materializar
+contingência|possibilidade de algo acontecer ou não; imprevisto|eventualidade
+convicção|certeza firme sobre algo|crença
+dar azo|criar oportunidade ou permitir que algo aconteça|dar margem
+decadência|processo de declínio ou perda de qualidade|declínio
+decrépito|muito envelhecido ou deteriorado|gasto
+deferência|respeito atencioso demonstrado a alguém|consideração
+deleite|grande prazer|encanto
+demagogia|uso de promessas fáceis para conquistar o povo|populismo
+desdém|desprezo mostrado com altivez|menosprezo
+desfecho|parte final em que os acontecimentos se resolvem|conclusão
+desiderato|objetivo ou resultado que se pretende alcançar|aspiração
+desolação|tristeza profunda, sensação de abandono|desamparo
+despótico|que manda de modo autoritário e sem limites|tirânico
+desvario|ato ou pensamento sem razão; loucura passageira|disparate
+desvelo|cuidado atento e afetuoso|dedicação
+determinismo|doutrina segundo a qual os acontecimentos decorrem de causas que os condicionam|causalismo
+devaneio|pensamento imaginativo, afastado da realidade imediata|fantasia
+devassa|investigação minuciosa de algo|sindicância
+diáfano|muito fino ou transparente; delicado|translúcido
+dialética|processo de reflexão que confronta ideias ou posições opostas|argumentação
+dicotomia|divisão em duas partes opostas|oposição
+dilema|escolha difícil entre duas alternativas|impasse
+discernimento|capacidade de distinguir e avaliar bem|juízo
+displicência|falta de cuidado ou interesse|desleixo
+disruptivo|que provoca uma mudança profunda no modo habitual de fazer algo|transformador
+dissonância|falta de harmonia ou de acordo|desacordo
+dogma|ideia tida como verdade indiscutível|doutrina
+efémero/efêmero|que dura pouco|passageiro, fugaz
+egocêntrico|que se vê como o centro de tudo|egoísta
+elipse|omissão de um elemento que se subentende; figura de linguagem|supressão
+eloquente|que se exprime com força e clareza|expressivo
+em última instância|no fim de uma análise ou como decisão definitiva|em definitivo
+empatia|capacidade de se pôr no lugar do outro|compreensão
+empirismo|corrente filosófica que atribui à experiência a origem do conhecimento|experimentalismo
+enamoramento|estado de quem se apaixona|paixão
+encómio|elogio formal e elevado|louvor
+enigmático|misterioso, difícil de decifrar|obscuro
+enlevo|encantamento que absorve os sentidos|êxtase
+entropia|grandeza física associada à dispersão da energia e ao número de configurações possíveis de um sistema|medida termodinâmica
+epifania|revelação súbita de algo essencial|revelação
+epílogo|parte final que apresenta consequências ou acontecimentos posteriores|conclusão
+epistemologia|ramo da filosofia que estuda a natureza e os limites do conhecimento|teoria do conhecimento
+equanimidade|calma e equilíbrio perante os acontecimentos|serenidade
+erudito|que tem grande saber|culto
+escrúpulo|cuidado moral, receio de agir mal|rigor
+esmaecer|perder intensidade, brilho ou força|desvanecer
+esotérico|reservado a poucos iniciados; de difícil compreensão|hermético
+estertor|respiração irregular e difícil no fim da vida; agonia|agônico
+estio|estação quente do ano; verão|verão
+estoicismo|doutrina que ensina a aceitar o destino sem se abalar|impassibilidade
+etéreo|muito subtil, delicado ou aparentemente não terreno|imaterial
+ética|reflexão sobre os princípios que orientam o bem e o mal|filosofia moral
+eufemismo|palavra suave usada no lugar de outra mais dura|atenuação
+eufonia|combinação de sons agradável ao ouvido|harmonia
+exaustivo|que esgota o assunto; muito cansativo|completo
+exegese|interpretação minuciosa e crítica de um texto|análise
+exímio|excelente, notável em algo|exemplar
+existencialismo|corrente filosófica centrada na existência e na liberdade humanas|filosofia da existência
+falácia|raciocínio errado com aparência de verdadeiro|engano
+fascínio|encanto muito forte que prende a atenção|deslumbramento
+fastio|enfado, falta de vontade ou de prazer|tédio
+fátuo|vaidoso e sem fundamento; ilusório|presunçoso
+fenómeno/fenômeno|acontecimento ou realidade que pode ser observado ou percebido|manifestação
+fenomenologia|estudo da experiência tal como se apresenta à consciência|filosofia da experiência
+fervoroso|cheio de entusiasmo ou devoção|ardente
+fidelidade|qualidade de quem se mantém leal|lealdade
+flashback|interrupção da sequência narrativa para mostrar acontecimentos anteriores|retrospetiva
+foreshadowing|indício antecipado de um acontecimento futuro numa narrativa|prenúncio
+frisson|emoção súbita que provoca um arrepio|estremecimento
+frugal|simples e moderado, sobretudo na comida|sóbrio
+fulgente|que brilha intensamente|resplandecente
+futilidade|falta de importância ou de utilidade|frivolidade
+genoma|conjunto completo do material genético de um organismo|património genético
+hedonismo|busca do prazer como objetivo da vida|epicurismo
+hegemonia|domínio ou supremacia de um grupo sobre outros|predomínio
+hermenêutica|teoria e prática da interpretação de textos e significados|interpretação
+heterogéneo/heterogêneo|formado por elementos diferentes|diverso
+heurística|método prático que ajuda a encontrar soluções, sem garantir a solução ótima|estratégia
+hipocrisia|fingimento de virtudes ou sentimentos que não se tem|falsidade
+hipótese|explicação provisória que pode ser testada|suposição
+homeostase|capacidade de um organismo manter condições internas relativamente estáveis|equilíbrio fisiológico
+idílico|que parece perfeito, tranquilo ou ideal|bucólico
+idiossincrasia|maneira própria de ser, sentir ou reagir|peculiaridade
+ilusório|que engana; que parece real mas não é|enganoso
+imanência|qualidade do que existe ou atua no interior de algo|interioridade
+imanente|que faz parte da própria natureza de algo|inerente
+impassível|que não se abala nem mostra emoção|imperturbável
+imponderável|que não se consegue prever ou avaliar|imprevisível
+inato|que se tem desde o nascimento|congénito
+incipiente|que está no início|iniciante
+inefável|tão intenso ou extraordinário que não pode ser expresso por palavras|indescritível
+inequívoco|que não deixa dúvidas|indiscutível
+inércia|tendência de um corpo para manter o seu estado de repouso ou movimento|resistência à mudança
+inerente|ligado a algo de modo inseparável|intrínseco
+inexorável|que não cede; impossível de evitar|implacável
+infortúnio|má sorte|desgraça
+ingénuo/ingênuo|que age sem malícia e confia demais|inocente
+inócuo|que não faz mal|inofensivo
+insidioso|que age de forma traiçoeira e disfarçada|pérfido
+insólito|que é fora do comum ou inesperado|invulgar
+intimidade|proximidade afetiva ou confiança profunda|familiaridade
+intrínseco|próprio da natureza de algo|inerente
+introspeção/introspecção|exame dos próprios pensamentos e sentimentos|autoanálise
+irrefutável|que não se pode contestar|incontestável
+irreverente|que não respeita as convenções|atrevido
+isótopo|átomo de um elemento com igual número de protões e diferente número de neutrões|variante atómica
+jactância|vaidade de quem exibe o próprio mérito|presunção
+lacónico|que usa poucas palavras|conciso
+languidez|falta de energia; suavidade melancólica|lassidão
+lassidão|cansaço físico ou moral; falta de vigor|fadiga
+loquaz|que fala muito|falador
+lúcido|que raciocina com clareza|consciente
+lúgubre|que inspira tristeza ou medo|sombrio
+magnânimo|de grande generosidade e nobreza de alma|generoso
+maleável|que se dobra ou se adapta com facilidade|flexível
+malévolo|que deseja ou faz mal|maldoso
+malquerença|sentimento de hostilidade ou má vontade|animosidade
+materialismo|perspetiva filosófica que considera a matéria fundamental para explicar a realidade|fisicalismo
+mavioso|suave, agradável e harmonioso|melodioso
+mediocridade|qualidade do que é comum e sem brilho|banalidade
+melancolia|tristeza vaga e prolongada|tristeza
+mesquinho|avarento, de espírito pequeno|tacanho
+metafísica|ramo da filosofia que investiga os princípios fundamentais da realidade e do ser|ontologia
+metáfora|figura de linguagem que atribui a algo uma característica de outra coisa|imagem
+metonímia|figura de linguagem que substitui um termo por outro relacionado|transnominação
+minucioso|feito com muito cuidado nos pormenores|detalhado
+mise-en-scène|organização visual e cénica de uma cena, incluindo cenário, luz e posição dos elementos|encenação
+moderação|ausência de excessos|comedimento
+montagem|organização e ligação dos planos de um filme|edição
+morbidez|caráter sombrio, doentio ou ligado à morte|macabrismo
+narcisismo|amor excessivo por si mesmo|egocentrismo
+nefando|muito perverso ou repugnante|abominável
+neuroplasticidade|capacidade do sistema nervoso de modificar a sua organização e funcionamento|plasticidade neural
+nevrálgico|que é central ou particularmente sensível numa questão|crucial
+niilismo|posição filosófica que questiona ou nega valores e sentidos considerados fundamentais|negação
+nostalgia|saudade do passado|saudosismo
+oblívio|esquecimento completo|olvido
+obstinado|que não desiste; teimoso|persistente
+ocioso|sem ocupação; inútil|inativo
+onipresente/omnipresente|que está em toda a parte|ubíquo
+ontológico|relativo ao ser e à existência|metafísico
+opulência|grande riqueza ou abundância|prosperidade
+ostensivo|que se mostra de forma exagerada|exibido
+oxímoro|combinação de palavras de sentidos aparentemente opostos|paradoxo
+paixão|sentimento intenso de amor ou entusiasmo|ardor
+palavra/variante|definição|sinónimo
+paradigma|modelo que serve de padrão|padrão
+paradoxo|ideia aparentemente contraditória, mas que pode ser verdade|contradição
+parcimónia|moderação no uso de recursos ou palavras|sobriedade
+peremptório|expresso de modo categórico, sem admitir contestação|categórico
+perene|que permanece ou dura por muito tempo|duradouro
+plangente|que exprime tristeza, especialmente num som|lamentoso
+plano-sequência|cena filmada num único plano contínuo, sem cortes visíveis|tomada contínua
+polifonia|presença de várias vozes ou perspetivas numa obra|pluralidade
+porventura|talvez; possivelmente|quiçá
+pragmático|prático, que valoriza os resultados|realista
+práxis|atividade prática ligada à reflexão ou a uma teoria|prática
+prerrogativa|direito ou vantagem exclusiva|privilégio
+pretensioso|que quer parecer mais do que é|presunçoso
+proeminente|que se destaca pela importância ou posição|notável
+prolixo|demasiado longo ou demorado; que usa palavras em excesso|verboso
+prosopopeia|figura de linguagem que atribui características humanas a seres não humanos|personificação
+protagonista|personagem principal de uma narrativa|personagem central
+pusilânime|sem coragem; medroso|covarde
+quântico|relativo aos fenómenos físicos descritos pela teoria quântica|subatómico
+quebranto|abatimento físico ou emocional; encanto que enfraquece|prostração
+quimera|fantasia, ideia irrealizável|utopia
+radiação|emissão ou propagação de energia sob a forma de ondas ou partículas|emissão energética
+rancor|ressentimento guardado por muito tempo|mágoa
+recôndito|muito escondido ou difícil de alcançar|oculto
+remisso|negligente ou lento no cumprimento de um dever|descuidado
+resiliência|capacidade de se recuperar das dificuldades|resistência
+retórica|arte de falar bem; discurso vazio de conteúdo|oratória
+sagaz|esperto, que percebe depressa|astuto
+sarcasmo|ironia cruel e mordaz|zombaria
+saudade|sentimento de falta de alguém ou de algo ausente|nostalgia
+sem eira nem beira|sem recursos ou meios de subsistência|desamparado
+serôdio|que chega ou acontece demasiado tarde|tardio
+silogismo|raciocínio dedutivo formado por premissas e uma conclusão|dedução
+simbiose|relação íntima e duradoura entre organismos de espécies diferentes|associação biológica
+sinergia|ação conjunta em que os elementos produzem um efeito combinado|cooperação
+sofisma|argumento enganoso com aparência de verdade|falácia
+solipsismo|posição filosófica segundo a qual só a própria consciência é certa ou diretamente conhecida|subjetivismo
+subjetivo/subjectivo|que depende da opinião ou do sentimento de cada um|pessoal
+sublime|elevado, de grandeza notável|grandioso
+subtexto|significado implícito que existe por trás do que é dito ou mostrado|sentido oculto
+supérfluo|desnecessário|dispensável
+tácito|não dito, mas entendido|implícito
+taciturno|calado, de semblante triste ou fechado|sombrio
+tedioso|que causa tédio|monótono
+teleologia|estudo ou explicação das coisas pelos seus fins ou propósitos|finalidade
+tenaz|firme e persistente|perseverante
+termodinâmica|ramo da física que estuda calor, trabalho, energia e suas transformações|física térmica
+ternura|afeto delicado e carinhoso|meiguice
+tirania|poder exercido de forma cruel e sem limites|despotismo
+torpor|estado de falta de energia ou sensibilidade|entorpecimento
+transitório|que passa depressa|temporário
+transverberação|experiência de emoção ou fervor tão intenso que parece atravessar o ser|arrebatamento
+trivial|sem importância; vulgar|banal
+ubíquo|que está em toda a parte|onipresente
+ululante|que emite som semelhante a uivo ou lamento|ululoso
+utopia|sociedade ideal, imaginada e de difícil realização|quimera
+vacuidade|vazio, falta de conteúdo|futilidade
+veemente|intenso e apaixonado|enérgico
+verosimilhança|qualidade do que parece verdadeiro ou credível|plausibilidade
+verve|vivacidade e energia na expressão|vivacidade
+vicissitude|mudança de sorte; alternância de bons e maus momentos|altos e baixos
+vislumbre|percepção breve ou pouco nítida; pequena manifestação|relance
+volúpia|prazer intenso, sobretudo sensorial|deleite
+volúvel|que muda facilmente de ideias ou de humor|inconstante
+vulnerabilidade|condição de quem pode ser ferido ou prejudicado|fragilidade
+zelo|cuidado e dedicação|empenho
