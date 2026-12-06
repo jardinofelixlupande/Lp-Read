@@ -1,6 +1,6 @@
 /* DMRead – Leitor. Só uma "janela" do livro (≈100 blocos) fica no ecrã: abre depressa e não pesa.
    A posição é sempre o índice do bloco no livro; páginas por deslize viram exatamente uma de cada vez. */
-const paged=()=>S.mode==='pages',CH=100,OFF=72;
+const paged=()=>S.mode==='pages',CH=100,off=()=>Math.round($('#tb').getBoundingClientRect().bottom)+14;
 let WIN={a:0,b:0},pg=0,tm,loading=false;const sw={arm:false,on:false,x0:0,y0:0,dx:0,t0:0,id:0,end:0};
 const strideW=()=>$('#sc').clientWidth;
 const pageCount=()=>Math.max(1,Math.round(($('#txt').scrollWidth+2*S.mr)/strideW()));
@@ -23,7 +23,7 @@ async function openBook(meta){const m=$('#msg');m.textContent='A abrir…';const
   requestAnimationFrame(()=>{goTo(b.pos);prog()});renderFav()}
 async function closeBook(){clearTimeout(tm);try{await put(cur)}catch(e){}cur=null;WIN={a:0,b:0};$('#txt').replaceChildren();hideSheets();$('#iv').hidden=true;$('#rd').hidden=true;$('#lib').hidden=false;renderLib()}
 function topIdx(){const ch=$('#txt').children,p=paged();if(!ch.length)return WIN.a;
-  const y=p?pg*strideW()-2:$('#sc').scrollTop-padT()+OFF;let lo=0,hi=ch.length-1;
+  const y=p?pg*strideW()-2:$('#sc').scrollTop-padT()+off();let lo=0,hi=ch.length-1;
   while(lo<hi){const m=(lo+hi)>>1;(p?ch[m].offsetLeft:ch[m].offsetTop)<y?lo=m+1:hi=m}return WIN.a+lo}
 const save=()=>{clearTimeout(tm);tm=setTimeout(async()=>{if(cur)try{await put(cur)}catch(e){}},400)};
 function after(){if(!cur)return;cur.pos=topIdx();prog();save();if(back!=null&&Date.now()-jumpAt>900)clearBack()}
@@ -35,7 +35,7 @@ function setPage(n,anim=true){if(!cur)return;const last=pageCount()-1;
 function goTo(i){if(!cur)return;i=Math.max(0,Math.min(i,cur.n-1));if(!blockEl(i))fill(...winFor(i));
   const e=blockEl(i),sc=$('#sc'),t=$('#txt');
   if(paged()){sc.scrollTop=0;place(Math.floor((e.offsetLeft+2)/strideW()),false);after()}
-  else{t.style.transition='none';t.style.transform='';sc.scrollLeft=0;sc.scrollTop=padT()+e.offsetTop-OFF}}
+  else{t.style.transition='none';t.style.transform='';sc.scrollLeft=0;sc.scrollTop=padT()+e.offsetTop-off()}}
 function prog(){if(!cur)return;const p=Math.round(cur.pos/Math.max(1,cur.n-1)*100);$('#pb').style.width=p+'%';$('#pc').textContent=p+'%'}
 /* rolagem: acrescenta/retira blocos nas pontas sem saltos */
 function more(dir){if(loading||!cur)return;const sc=$('#sc'),t=$('#txt');let did=false;
