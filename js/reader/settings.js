@@ -1,6 +1,6 @@
 /* DMRead – Painéis e configurações de leitura */
 /* configurações */
-$('#aa').onclick=()=>openSheet('#sh');$('#fa').onclick=()=>openSheet('#fs');
+$('#aa').onclick=()=>openSheet('#sh');
 $('#sb').onclick=()=>{openSheet('#ss');$('#q').focus()};
 document.querySelectorAll('.cl').forEach(b=>b.onclick=closeSheets);
 document.querySelectorAll('#th button').forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;S.bg='';saveS();apply()});
