@@ -211,7 +211,6 @@ opulência|grande riqueza ou abundância|prosperidade
 ostensivo|que se mostra de forma exagerada|exibido
 oxímoro|combinação de palavras de sentidos aparentemente opostos|paradoxo
 paixão|sentimento intenso de amor ou entusiasmo|ardor
-palavra/variante|definição|sinónimo
 paradigma|modelo que serve de padrão|padrão
 paradoxo|ideia aparentemente contraditória, mas que pode ser verdade|contradição
 parcimónia|moderação no uso de recursos ou palavras|sobriedade
