@@ -137,3 +137,11 @@ button:active,.bk:active{filter:brightness(.9);transform:scale(.98)}
 #sf button{font-size:15px;padding:8px 14px;white-space:nowrap;border-radius:18px}
 .primary{display:block;width:100%;background:var(--ac);color:var(--bg);font-weight:700;padding:14px;border-radius:14px;margin:6px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v15: pesquisa com fundo leve, biblioteca centrada */
+#scrim.lite{background:rgba(0,0,0,.1)}
+#lib h1,#lib .h2,#lib p.s,.card h2{text-align:center}
+#lib h1{font-size:34px;letter-spacing:-.02em}
+#lib .h2{font-size:30px;margin:4px 0 12px}
+#lib p.s{font-size:15px;max-width:26ch;margin:0 auto 24px;line-height:1.45}
+#lib p.s::after{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--ac);opacity:.55;margin:20px auto 0}
