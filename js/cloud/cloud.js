@@ -30,7 +30,7 @@ const Cloud={cfg:false,ok:false,user:null,busy:false,tm:{},last:0,
   async pullBook(id,c){const s=await this.bref(id).collection('parts').orderBy('i').get();
     if(s.size!==c.parts)return false;let j='';s.forEach(d=>j+=d.data().d);
     const b={id,title:c.title,blocks:JSON.parse(j),pos:c.pos||0,n:c.n,fav:c.fav||[],u:c.u,t:c.u};
-    await tx('readwrite',st=>st.put(b));return true},
+    await putContent(b);await tx('b','readwrite',st=>st.put(strip(b)));return true},
   async remove(id){if(!this.user)return;try{const bk=this.bref(id),ps=await bk.collection('parts').get();
       for(const d of ps.docs)await d.ref.delete();await bk.set({del:true,u:Date.now()})}catch(e){}},
   async sync(){if(!this.user||this.busy)return;this.busy=true;this.last=Date.now();this.say('A sincronizar…');
@@ -43,7 +43,7 @@ const Cloud={cfg:false,ok:false,user:null,busy:false,tm:{},last:0,
         if(c.del){if(b)await del(id);continue}
         if(!c.parts)continue;
         if(!b){if(S.max&&loc.length>=S.max){skip++;continue}this.say('A baixar “'+c.title+'”…');if(await this.pullBook(id,c)){loc.push({id});got++}}
-        else if((c.u||0)>(b.u||0)){b.pos=c.pos;b.fav=c.fav||[];b.u=c.u;await tx('readwrite',st=>st.put(b))}
+        else if((c.u||0)>(b.u||0)){b.pos=c.pos;b.fav=c.fav||[];b.u=c.u;await tx('b','readwrite',st=>st.put(strip(b)))}
         else if((b.u||0)>(c.u||0))await this.pushState(b)}
       for(const b of loc){const c=cloud.get(b.id);if(b.blocks&&(!c||(!c.parts&&!c.del)))await this.pushBook(b)}
       renderLib();this.say('Sincronizado'+(got?' · '+got+' livro(s) novo(s)':'')+(skip?' · '+skip+' ficaram na nuvem (limite de livros)':'')+'.')}
