@@ -1,4 +1,4 @@
-/* LPRead – Importação e processamento de PDF */
+/* DMRead – Importação e processamento de PDF */
 /* importação */
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 $('#f').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;

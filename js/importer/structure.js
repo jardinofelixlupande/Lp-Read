@@ -1,4 +1,4 @@
-/* LPRead – Estrutura do livro: títulos (índice do PDF + regras), tabelas e fórmulas como imagem, parágrafos */
+/* DMRead – Estrutura do livro: títulos (índice do PDF + regras), tabelas e fórmulas como imagem, parágrafos */
 const nzs=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const KW1=/^(cap[ií]tulo|parte|livro)\s+([0-9]+|[ivxlc]+|um|dois|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez)(\s|$|[:.\-–—])/i,KW2=/^(pr[oó]logo|ep[ií]logo|introdu[cç][aã]o|conclus[aã]o|agradecimentos|pref[aá]cio|ap[eê]ndice|anexo|notas|refer[eê]ncias|bibliografia|sum[aá]rio|[ií]ndice)\s*$/i;
 const marg=ls=>{const x=ls.filter(l=>l.t.length>40).map(l=>l.x).sort((a,b)=>a-b);return x.length?x[Math.floor(x.length*.2)]:Math.min(0,...ls.map(l=>l.x))};
