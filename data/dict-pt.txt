@@ -3,12 +3,16 @@
 à revelia|sem conhecimento ou consentimento da pessoa envolvida|às escondidas
 abissal|imensamente profundo; que parece não ter fundo|insondável
 abnegação|renúncia aos próprios interesses em favor de outros|sacrifício, altruísmo
+abstinência|decisão ou hábito de evitar de propósito algo, como bebidas, comida ou certos comportamentos|privação voluntária
 absurdo|aquilo que contraria a lógica ou parece destituído de sentido|ilógico
 acédia|estado de apatia, desânimo ou indiferença, sobretudo espiritual|torpor
 acinte|intenção deliberada de provocar ou ofender|provocação
 acuidade|capacidade de perceber com precisão|agudeza, perspicácia
+adulação|elogio exagerado, feito para agradar ou para ganhar vantagem|bajulação
 adversidade|situação difícil ou infeliz|infortúnio, dificuldade
+aferição|ato de medir, avaliar ou verificar algo usando um padrão|medição, verificação
 alegoria|representação de uma ideia abstrata por imagens ou elementos concretos|simbolismo
+algorítmico|relativo a algoritmos, isto é, a conjuntos de instruções para resolver um problema passo a passo
 alheamento|estado de quem está distraído ou desligado do que o rodeia|abstração
 alienação|perda de contacto com a realidade ou consigo mesmo|distanciamento
 alteridade|condição de ser outro ou diferente|diferença
@@ -19,11 +23,13 @@ ambivalência|existência de sentimentos ou atitudes opostas ao mesmo tempo|ambi
 anacrónico/anacrônico|fora do seu tempo|ultrapassado
 anacronismo|erro de situar algo numa época a que não pertence|deslocamento temporal
 anagnórise|momento narrativo em que uma personagem reconhece uma verdade ou identidade decisiva|reconhecimento
+anarcocomunista|relativo ao anarcocomunismo, ideia de uma sociedade sem Estado, baseada na cooperação e na propriedade comum
 anatomia|estudo da estrutura dos seres vivos e das suas partes|morfologia
 anódino|que não causa dor ou conflito; sem interesse ou força|inofensivo, insípido
 ânsia|desejo intenso ou inquietação|anseio
 antagonismo|oposição entre pessoas ou ideias|rivalidade
 antagonista|personagem ou força que se opõe ao protagonista|opositor
+antídoto|substância ou solução que combate um veneno ou um efeito prejudicial|contraveneno
 apatia|falta de interesse, ânimo ou reação|indiferença
 apócrifo|cuja autenticidade é duvidosa ou falsa|atribuído, duvidoso
 aporia/aporía|dificuldade lógica ou filosófica aparentemente sem saída|impasse
@@ -41,9 +47,12 @@ atração|força ou sentimento que aproxima pessoas ou coisas|fascínio
 atribulação|sofrimento ou preocupação intensa|tormento
 audácia|coragem de arriscar|ousadia
 austero|rígido, sem luxo nem enfeites|sóbrio, severo
+autodepreciação|ato de se diminuir, desvalorizar ou criticar de forma negativa a si próprio
+autoindulgente|que é permissivo demais consigo próprio e desculpa facilmente os seus erros e excessos
 autonomia|capacidade de decidir por si mesmo|independência
 axioma|proposição aceite como ponto de partida de um sistema de raciocínio|princípio
 banal|sem originalidade, comum|trivial
+bastião|fortaleza ou último ponto de defesa; também o apoio e a proteção de uma ideia|fortaleza
 beatitude|estado de felicidade serena e profunda|bem-aventurança
 benevolência|vontade de fazer o bem aos outros|bondade
 biodiversidade|variedade de seres vivos num ambiente ou no planeta|diversidade biológica
@@ -61,6 +70,7 @@ coerção|uso de força ou pressão para obrigar|imposição
 cognição|conjunto de processos mentais ligados ao conhecimento|processamento mental
 complacente|que tolera ou perdoa com demasiada facilidade|indulgente
 concomitante|que ocorre ao mesmo tempo que outra coisa|simultâneo
+condescendência|atitude de quem trata o outro como inferior, com a bondade de quem se acha superior|superioridade disfarçada
 conformismo|aceitação passiva da situação ou das regras|passividade
 conjetura/conjectura|ideia formulada sem prova suficiente|hipótese
 consciente|que tem perceção de si e do que o rodeia|ciente
@@ -75,10 +85,12 @@ deferência|respeito atencioso demonstrado a alguém|consideração
 deleite|grande prazer|encanto
 demagogia|uso de promessas fáceis para conquistar o povo|populismo
 desdém|desprezo mostrado com altivez|menosprezo
+desencavar/desencava/desencavas/desencavam/desencavou/desencavaram/desencavado/desencavando|tirar algo que estava enterrado ou escondido; descobrir o que estava esquecido|desenterrar, descobrir
 desfecho|parte final em que os acontecimentos se resolvem|conclusão
 desiderato|objetivo ou resultado que se pretende alcançar|aspiração
 desolação|tristeza profunda, sensação de abandono|desamparo
 despótico|que manda de modo autoritário e sem limites|tirânico
+desprendimento|atitude de quem não se apega demais a bens, interesses ou preocupações|desapego
 desvario|ato ou pensamento sem razão; loucura passageira|disparate
 desvelo|cuidado atento e afetuoso|dedicação
 determinismo|doutrina segundo a qual os acontecimentos decorrem de causas que os condicionam|causalismo
@@ -91,8 +103,11 @@ dilema|escolha difícil entre duas alternativas|impasse
 discernimento|capacidade de distinguir e avaliar bem|juízo
 displicência|falta de cuidado ou interesse|desleixo
 disruptivo|que provoca uma mudança profunda no modo habitual de fazer algo|transformador
+dissidente|pessoa que discorda das ideias ou das regras de um grupo e se afasta dele|discordante
 dissonância|falta de harmonia ou de acordo|desacordo
 dogma|ideia tida como verdade indiscutível|doutrina
+dogmático|que trata as suas ideias como verdades absolutas e não aceita ser questionado|inflexível, rígido
+efemeridade|característica do que dura pouco tempo e desaparece depressa|fugacidade, brevidade
 efémero/efêmero|que dura pouco|passageiro, fugaz
 egocêntrico|que se vê como o centro de tudo|egoísta
 elipse|omissão de um elemento que se subentende; figura de linguagem|supressão
@@ -101,6 +116,7 @@ em última instância|no fim de uma análise ou como decisão definitiva|em defi
 empatia|capacidade de se pôr no lugar do outro|compreensão
 empirismo|corrente filosófica que atribui à experiência a origem do conhecimento|experimentalismo
 enamoramento|estado de quem se apaixona|paixão
+enclausurado/confinado|fechado ou limitado a um espaço, sem poder sair|isolado, preso
 encómio|elogio formal e elevado|louvor
 enigmático|misterioso, difícil de decifrar|obscuro
 enlevo|encantamento que absorve os sentidos|êxtase
@@ -108,6 +124,7 @@ entropia|grandeza física associada à dispersão da energia e ao número de con
 epifania|revelação súbita de algo essencial|revelação
 epílogo|parte final que apresenta consequências ou acontecimentos posteriores|conclusão
 epistemologia|ramo da filosofia que estuda a natureza e os limites do conhecimento|teoria do conhecimento
+epitáfio|texto escrito numa lápide, em memória de uma pessoa que morreu|inscrição
 equanimidade|calma e equilíbrio perante os acontecimentos|serenidade
 erudito|que tem grande saber|culto
 escrúpulo|cuidado moral, receio de agir mal|rigor
@@ -116,10 +133,13 @@ esotérico|reservado a poucos iniciados; de difícil compreensão|hermético
 estertor|respiração irregular e difícil no fim da vida; agonia|agônico
 estio|estação quente do ano; verão|verão
 estoicismo|doutrina que ensina a aceitar o destino sem se abalar|impassibilidade
+estupor|estado de choque ou espanto que deixa a pessoa quase sem reação|choque, pasmo
 etéreo|muito subtil, delicado ou aparentemente não terreno|imaterial
 ética|reflexão sobre os princípios que orientam o bem e o mal|filosofia moral
 eufemismo|palavra suave usada no lugar de outra mais dura|atenuação
 eufonia|combinação de sons agradável ao ouvido|harmonia
+euforia/eufórico|estado de alegria e entusiasmo muito intensos; eufórico é quem o sente|entusiasmo
+exacerbar/exacerba/exacerbam/exacerbou/exacerbaram/exacerbado/exacerbando|tornar algo mais forte, mais grave ou mais extremo|agravar, intensificar
 exaustivo|que esgota o assunto; muito cansativo|completo
 exegese|interpretação minuciosa e crítica de um texto|análise
 exímio|excelente, notável em algo|exemplar
@@ -132,14 +152,17 @@ fenómeno/fenômeno|acontecimento ou realidade que pode ser observado ou percebi
 fenomenologia|estudo da experiência tal como se apresenta à consciência|filosofia da experiência
 fervoroso|cheio de entusiasmo ou devoção|ardente
 fidelidade|qualidade de quem se mantém leal|lealdade
+finitude|condição do que tem limites ou fim, como a vida humana|limite
 flashback|interrupção da sequência narrativa para mostrar acontecimentos anteriores|retrospetiva
 foreshadowing|indício antecipado de um acontecimento futuro numa narrativa|prenúncio
 frisson|emoção súbita que provoca um arrepio|estremecimento
+frívolo|superficial, sem profundidade nem importância verdadeira|fútil, leviano
 frugal|simples e moderado, sobretudo na comida|sóbrio
 fulgente|que brilha intensamente|resplandecente
 futilidade|falta de importância ou de utilidade|frivolidade
 genoma|conjunto completo do material genético de um organismo|património genético
 hedonismo|busca do prazer como objetivo da vida|epicurismo
+hedonista|pessoa que considera o prazer um dos principais objetivos da vida|amante do prazer
 hegemonia|domínio ou supremacia de um grupo sobre outros|predomínio
 hermenêutica|teoria e prática da interpretação de textos e significados|interpretação
 heterogéneo/heterogêneo|formado por elementos diferentes|diverso
@@ -153,19 +176,27 @@ ilusório|que engana; que parece real mas não é|enganoso
 imanência|qualidade do que existe ou atua no interior de algo|interioridade
 imanente|que faz parte da própria natureza de algo|inerente
 impassível|que não se abala nem mostra emoção|imperturbável
+imperturbável|que mantém a calma e não se deixa abalar facilmente|calmo, sereno
 imponderável|que não se consegue prever ou avaliar|imprevisível
+inalienável|que não pode ser tirado, vendido nem passado a outra pessoa, como certos direitos|intransferível
 inato|que se tem desde o nascimento|congénito
 incipiente|que está no início|iniciante
+incólume|que ficou intacto, sem sofrer dano nem ferimentos|ileso, intacto
+indiscriminado|feito sem distinção, escolha ou critério|generalizado
+indissolúvel|que não pode ser desfeito nem separado, como um laço ou um compromisso|inseparável
 inefável|tão intenso ou extraordinário que não pode ser expresso por palavras|indescritível
 inequívoco|que não deixa dúvidas|indiscutível
-inércia|tendência de um corpo para manter o seu estado de repouso ou movimento|resistência à mudança
+inércia|falta de movimento, de atividade ou de iniciativa; também a resistência de um corpo a mudar o seu estado de repouso ou movimento|passividade, resistência à mudança
 inerente|ligado a algo de modo inseparável|intrínseco
 inexorável|que não cede; impossível de evitar|implacável
+inextricável|tão enredado e complicado que é quase impossível separar ou resolver|emaranhado, intrincado
 infortúnio|má sorte|desgraça
 ingénuo/ingênuo|que age sem malícia e confia demais|inocente
+ininteligível|que não se consegue compreender|incompreensível
 inócuo|que não faz mal|inofensivo
 insidioso|que age de forma traiçoeira e disfarçada|pérfido
 insólito|que é fora do comum ou inesperado|invulgar
+insolúvel|que não se pode resolver; em Química, que não se dissolve num líquido|sem solução
 intimidade|proximidade afetiva ou confiança profunda|familiaridade
 intrínseco|próprio da natureza de algo|inerente
 introspeção/introspecção|exame dos próprios pensamentos e sentimentos|autoanálise
@@ -176,6 +207,7 @@ jactância|vaidade de quem exibe o próprio mérito|presunção
 lacónico|que usa poucas palavras|conciso
 languidez|falta de energia; suavidade melancólica|lassidão
 lassidão|cansaço físico ou moral; falta de vigor|fadiga
+letargia|estado de grande lentidão, sonolência e falta de energia|moleza, apatia
 loquaz|que fala muito|falador
 lúcido|que raciocina com clareza|consciente
 lúgubre|que inspira tristeza ou medo|sombrio
@@ -183,10 +215,13 @@ magnânimo|de grande generosidade e nobreza de alma|generoso
 maleável|que se dobra ou se adapta com facilidade|flexível
 malévolo|que deseja ou faz mal|maldoso
 malquerença|sentimento de hostilidade ou má vontade|animosidade
+marasmo|estado de paragem, sem atividade, entusiasmo nem progresso|estagnação, apatia
 materialismo|perspetiva filosófica que considera a matéria fundamental para explicar a realidade|fisicalismo
 mavioso|suave, agradável e harmonioso|melodioso
+meandro|caminho cheio de curvas; também os detalhes escondidos e difíceis de compreender de um assunto|curva, labirinto
 mediocridade|qualidade do que é comum e sem brilho|banalidade
 melancolia|tristeza vaga e prolongada|tristeza
+mesquinhez|falta de generosidade; preocupação exagerada com coisas pequenas e sem importância|avareza, pequenez
 mesquinho|avarento, de espírito pequeno|tacanho
 metafísica|ramo da filosofia que investiga os princípios fundamentais da realidade e do ser|ontologia
 metáfora|figura de linguagem que atribui a algo uma característica de outra coisa|imagem
@@ -205,6 +240,7 @@ nostalgia|saudade do passado|saudosismo
 oblívio|esquecimento completo|olvido
 obstinado|que não desiste; teimoso|persistente
 ocioso|sem ocupação; inútil|inativo
+onipresença/omnipresença|qualidade de estar presente em toda a parte ao mesmo tempo
 onipresente/omnipresente|que está em toda a parte|ubíquo
 ontológico|relativo ao ser e à existência|metafísico
 opulência|grande riqueza ou abundância|prosperidade
@@ -214,17 +250,24 @@ paixão|sentimento intenso de amor ou entusiasmo|ardor
 paradigma|modelo que serve de padrão|padrão
 paradoxo|ideia aparentemente contraditória, mas que pode ser verdade|contradição
 parcimónia|moderação no uso de recursos ou palavras|sobriedade
+pária|pessoa posta de lado e rejeitada pela sociedade ou por um grupo|excluído, rejeitado
+peculiaridade|característica própria que distingue alguém ou alguma coisa|particularidade
 peremptório|expresso de modo categórico, sem admitir contestação|categórico
 perene|que permanece ou dura por muito tempo|duradouro
+perplexidade|estado de dúvida e confusão perante algo difícil de compreender|confusão, espanto
 plangente|que exprime tristeza, especialmente num som|lamentoso
 plano-sequência|cena filmada num único plano contínuo, sem cortes visíveis|tomada contínua
 polifonia|presença de várias vozes ou perspetivas numa obra|pluralidade
 porventura|talvez; possivelmente|quiçá
 pragmático|prático, que valoriza os resultados|realista
 práxis|atividade prática ligada à reflexão ou a uma teoria|prática
+preconcebido|formado antes de se conhecerem todos os factos|antecipado
+premissa|ideia de partida que serve de base a um raciocínio ou argumento|ponto de partida
 prerrogativa|direito ou vantagem exclusiva|privilégio
 pretensioso|que quer parecer mais do que é|presunçoso
 proeminente|que se destaca pela importância ou posição|notável
+prognóstico|previsão sobre a evolução provável de uma doença ou de uma situação|previsão
+prolífico|que produz muito ou com frequência, sobretudo obras ou ideias|produtivo
 prolixo|demasiado longo ou demorado; que usa palavras em excesso|verboso
 prosopopeia|figura de linguagem que atribui características humanas a seres não humanos|personificação
 protagonista|personagem principal de uma narrativa|personagem central
@@ -235,8 +278,11 @@ quimera|fantasia, ideia irrealizável|utopia
 radiação|emissão ou propagação de energia sob a forma de ondas ou partículas|emissão energética
 rancor|ressentimento guardado por muito tempo|mágoa
 recôndito|muito escondido ou difícil de alcançar|oculto
+refugo|aquilo que é rejeitado ou deitado fora por não ter utilidade|descarte, sobra
 remisso|negligente ou lento no cumprimento de um dever|descuidado
+repudiável|que merece ser rejeitado ou condenado|condenável
 resiliência|capacidade de se recuperar das dificuldades|resistência
+retidão|qualidade de quem age sempre com honestidade e justiça|honestidade
 retórica|arte de falar bem; discurso vazio de conteúdo|oratória
 sagaz|esperto, que percebe depressa|astuto
 sarcasmo|ironia cruel e mordaz|zombaria
@@ -248,10 +294,14 @@ simbiose|relação íntima e duradoura entre organismos de espécies diferentes|
 sinergia|ação conjunta em que os elementos produzem um efeito combinado|cooperação
 sofisma|argumento enganoso com aparência de verdade|falácia
 solipsismo|posição filosófica segundo a qual só a própria consciência é certa ou diretamente conhecida|subjetivismo
+sovina|pessoa que evita gastar dinheiro, mesmo quando é preciso|avarento, forreta
 subjetivo/subjectivo|que depende da opinião ou do sentimento de cada um|pessoal
 sublime|elevado, de grandeza notável|grandioso
 subtexto|significado implícito que existe por trás do que é dito ou mostrado|sentido oculto
+sucedâneo|coisa que substitui outra ou serve como alternativa|substituto
 supérfluo|desnecessário|dispensável
+suplício|sofrimento muito forte, do corpo ou da alma|tormento, tortura
+suscetível/susceptível|facilmente afetado, magoado ou influenciado por alguma coisa|sensível
 tácito|não dito, mas entendido|implícito
 taciturno|calado, de semblante triste ou fechado|sombrio
 tedioso|que causa tédio|monótono
@@ -268,8 +318,10 @@ ubíquo|que está em toda a parte|onipresente
 ululante|que emite som semelhante a uivo ou lamento|ululoso
 utopia|sociedade ideal, imaginada e de difícil realização|quimera
 vacuidade|vazio, falta de conteúdo|futilidade
+vanguardista|que é inovador e está à frente do seu tempo|inovador
 veemente|intenso e apaixonado|enérgico
 verosimilhança|qualidade do que parece verdadeiro ou credível|plausibilidade
+verossímil|que parece verdadeiro e é fácil de acreditar|credível
 verve|vivacidade e energia na expressão|vivacidade
 vicissitude|mudança de sorte; alternância de bons e maus momentos|altos e baixos
 vislumbre|percepção breve ou pouco nítida; pequena manifestação|relance
