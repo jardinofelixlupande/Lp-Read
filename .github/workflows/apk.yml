@@ -29,6 +29,7 @@ jobs:
         run: |
           npx cap add android
           cp -r android-res/. android/app/src/main/res/
+          python3 scripts/android-setup.py.
           npx cap sync android
       - name: Chave de assinatura
         env:
