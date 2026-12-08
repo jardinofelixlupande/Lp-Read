@@ -31,6 +31,7 @@ antagonismo|oposição entre pessoas ou ideias|rivalidade
 antagonista|personagem ou força que se opõe ao protagonista|opositor
 antídoto|substância ou solução que combate um veneno ou um efeito prejudicial|contraveneno
 apatia|falta de interesse, ânimo ou reação|indiferença
+apático|que não mostra interesse, entusiasmo, emoção nem energia|indiferente, desanimado
 apócrifo|cuja autenticidade é duvidosa ou falsa|atribuído, duvidoso
 aporia/aporía|dificuldade lógica ou filosófica aparentemente sem saída|impasse
 apoteose|momento de maior grandeza ou glorificação|auge
@@ -50,6 +51,8 @@ austero|rígido, sem luxo nem enfeites|sóbrio, severo
 autodepreciação|ato de se diminuir, desvalorizar ou criticar de forma negativa a si próprio
 autoindulgente|que é permissivo demais consigo próprio e desculpa facilmente os seus erros e excessos
 autonomia|capacidade de decidir por si mesmo|independência
+autossuficiente|que não depende de outros para sobreviver, resolver problemas ou satisfazer as suas necessidades|independente
+aversão|sentimento forte de rejeição ou antipatia por algo ou por alguém|repulsa, antipatia
 axioma|proposição aceite como ponto de partida de um sistema de raciocínio|princípio
 banal|sem originalidade, comum|trivial
 bastião|fortaleza ou último ponto de defesa; também o apoio e a proteção de uma ideia|fortaleza
@@ -66,8 +69,10 @@ ceticismo/cepticismo|tendência a duvidar de tudo|dúvida
 cínico|que mostra desprezo por valores e sinceridade|descarado
 circunspeto/circunspecto|sério, reservado e prudente|sensato
 clímax|momento de maior tensão ou intensidade numa narrativa|auge
+coadjuvante|que tem um papel secundário ou de apoio em relação ao principal|secundário, auxiliar
 coerção|uso de força ou pressão para obrigar|imposição
 cognição|conjunto de processos mentais ligados ao conhecimento|processamento mental
+complacência|indulgência exagerada perante falhas, próprias ou dos outros|tolerância
 complacente|que tolera ou perdoa com demasiada facilidade|indulgente
 concomitante|que ocorre ao mesmo tempo que outra coisa|simultâneo
 condescendência|atitude de quem trata o outro como inferior, com a bondade de quem se acha superior|superioridade disfarçada
@@ -100,13 +105,18 @@ diáfano|muito fino ou transparente; delicado|translúcido
 dialética|processo de reflexão que confronta ideias ou posições opostas|argumentação
 dicotomia|divisão em duas partes opostas|oposição
 dilema|escolha difícil entre duas alternativas|impasse
+dilúvio|grande quantidade de algo que chega de uma vez; em sentido figurado, excesso de informação ou de estímulos|enxurrada
 discernimento|capacidade de distinguir e avaliar bem|juízo
+discrepância|diferença ou desacordo entre factos, opiniões ou registos|divergência
+dispensável|que não é necessário e pode ser deixado de lado sem prejuízo|desnecessário
 displicência|falta de cuidado ou interesse|desleixo
 disruptivo|que provoca uma mudança profunda no modo habitual de fazer algo|transformador
 dissidente|pessoa que discorda das ideias ou das regras de um grupo e se afasta dele|discordante
+dissipar/dissipa/dissipam/dissipou/dissiparam/dissipado/dissipando|fazer desaparecer ou desfazer algo, como dúvidas, medos ou tensões|dispersar, afastar
 dissonância|falta de harmonia ou de acordo|desacordo
 dogma|ideia tida como verdade indiscutível|doutrina
 dogmático|que trata as suas ideias como verdades absolutas e não aceita ser questionado|inflexível, rígido
+dogmatismo|apego rígido a ideias ou crenças, como se fossem verdades absolutas que não se podem discutir|intransigência
 efemeridade|característica do que dura pouco tempo e desaparece depressa|fugacidade, brevidade
 efémero/efêmero|que dura pouco|passageiro, fugaz
 egocêntrico|que se vê como o centro de tudo|egoísta
@@ -141,9 +151,12 @@ eufonia|combinação de sons agradável ao ouvido|harmonia
 euforia/eufórico|estado de alegria e entusiasmo muito intensos; eufórico é quem o sente|entusiasmo
 exacerbar/exacerba/exacerbam/exacerbou/exacerbaram/exacerbado/exacerbando|tornar algo mais forte, mais grave ou mais extremo|agravar, intensificar
 exaustivo|que esgota o assunto; muito cansativo|completo
+excentricidade|comportamento fora do comum, extravagante ou esquisito|extravagância
 exegese|interpretação minuciosa e crítica de um texto|análise
 exímio|excelente, notável em algo|exemplar
 existencialismo|corrente filosófica centrada na existência e na liberdade humanas|filosofia da existência
+extrapolação|ato de levar uma conclusão ou um dado para além do que foi realmente observado ou comprovado|generalização
+exuberante|muito abundante, intenso, vistoso ou cheio de vitalidade|vigoroso, abundante
 falácia|raciocínio errado com aparência de verdadeiro|engano
 fascínio|encanto muito forte que prende a atenção|deslumbramento
 fastio|enfado, falta de vontade ou de prazer|tédio
@@ -156,11 +169,13 @@ finitude|condição do que tem limites ou fim, como a vida humana|limite
 flashback|interrupção da sequência narrativa para mostrar acontecimentos anteriores|retrospetiva
 foreshadowing|indício antecipado de um acontecimento futuro numa narrativa|prenúncio
 frisson|emoção súbita que provoca um arrepio|estremecimento
+frivolidade|superficialidade e falta de seriedade perante coisas importantes|leviandade, futilidade
 frívolo|superficial, sem profundidade nem importância verdadeira|fútil, leviano
 frugal|simples e moderado, sobretudo na comida|sóbrio
 fulgente|que brilha intensamente|resplandecente
 futilidade|falta de importância ou de utilidade|frivolidade
 genoma|conjunto completo do material genético de um organismo|património genético
+haraquiri|suicídio ritual japonês antigo; em sentido figurado, ato que causa um dano grave a quem o pratica|autodestruição
 hedonismo|busca do prazer como objetivo da vida|epicurismo
 hedonista|pessoa que considera o prazer um dos principais objetivos da vida|amante do prazer
 hegemonia|domínio ou supremacia de um grupo sobre outros|predomínio
@@ -179,6 +194,7 @@ impassível|que não se abala nem mostra emoção|imperturbável
 imperturbável|que mantém a calma e não se deixa abalar facilmente|calmo, sereno
 imponderável|que não se consegue prever ou avaliar|imprevisível
 inalienável|que não pode ser tirado, vendido nem passado a outra pessoa, como certos direitos|intransferível
+inatingível|que não se consegue alcançar ou realizar|inalcançável
 inato|que se tem desde o nascimento|congénito
 incipiente|que está no início|iniciante
 incólume|que ficou intacto, sem sofrer dano nem ferimentos|ileso, intacto
@@ -188,12 +204,14 @@ inefável|tão intenso ou extraordinário que não pode ser expresso por palavra
 inequívoco|que não deixa dúvidas|indiscutível
 inércia|falta de movimento, de atividade ou de iniciativa; também a resistência de um corpo a mudar o seu estado de repouso ou movimento|passividade, resistência à mudança
 inerente|ligado a algo de modo inseparável|intrínseco
+inexatidão|falta de precisão ou de fidelidade aos factos|imprecisão, erro
 inexorável|que não cede; impossível de evitar|implacável
 inextricável|tão enredado e complicado que é quase impossível separar ou resolver|emaranhado, intrincado
 infortúnio|má sorte|desgraça
 ingénuo/ingênuo|que age sem malícia e confia demais|inocente
 ininteligível|que não se consegue compreender|incompreensível
 inócuo|que não faz mal|inofensivo
+insidiosamente|de forma disfarçada e sorrateira, causando dano aos poucos|sorrateiramente
 insidioso|que age de forma traiçoeira e disfarçada|pérfido
 insólito|que é fora do comum ou inesperado|invulgar
 insolúvel|que não se pode resolver; em Química, que não se dissolve num líquido|sem solução
@@ -248,6 +266,7 @@ ostensivo|que se mostra de forma exagerada|exibido
 oxímoro|combinação de palavras de sentidos aparentemente opostos|paradoxo
 paixão|sentimento intenso de amor ou entusiasmo|ardor
 paradigma|modelo que serve de padrão|padrão
+paradoxal|que parece contraditório ou contrário ao senso comum, mas pode fazer sentido|contraditório
 paradoxo|ideia aparentemente contraditória, mas que pode ser verdade|contradição
 parcimónia|moderação no uso de recursos ou palavras|sobriedade
 pária|pessoa posta de lado e rejeitada pela sociedade ou por um grupo|excluído, rejeitado
@@ -257,12 +276,15 @@ perene|que permanece ou dura por muito tempo|duradouro
 perplexidade|estado de dúvida e confusão perante algo difícil de compreender|confusão, espanto
 plangente|que exprime tristeza, especialmente num som|lamentoso
 plano-sequência|cena filmada num único plano contínuo, sem cortes visíveis|tomada contínua
+plausível|que parece razoável, aceitável ou provável|razoável, provável
 polifonia|presença de várias vozes ou perspetivas numa obra|pluralidade
 porventura|talvez; possivelmente|quiçá
 pragmático|prático, que valoriza os resultados|realista
 práxis|atividade prática ligada à reflexão ou a uma teoria|prática
 preconcebido|formado antes de se conhecerem todos os factos|antecipado
+preconceito|opinião formada sem conhecimento suficiente ou baseada em ideias feitas sobre pessoas ou grupos|ideia feita
 premissa|ideia de partida que serve de base a um raciocínio ou argumento|ponto de partida
+prepotência|abuso de poder, arrogância ou imposição da própria vontade sobre os outros|arrogância, autoritarismo
 prerrogativa|direito ou vantagem exclusiva|privilégio
 pretensioso|que quer parecer mais do que é|presunçoso
 proeminente|que se destaca pela importância ou posição|notável
@@ -280,10 +302,14 @@ rancor|ressentimento guardado por muito tempo|mágoa
 recôndito|muito escondido ou difícil de alcançar|oculto
 refugo|aquilo que é rejeitado ou deitado fora por não ter utilidade|descarte, sobra
 remisso|negligente ou lento no cumprimento de um dever|descuidado
+repercussão|efeito ou consequência que uma ação, uma palavra ou um acontecimento provoca em outras coisas ou pessoas|impacto, consequência
 repudiável|que merece ser rejeitado ou condenado|condenável
+resignação|aceitação calma perante algo difícil ou inevitável|conformismo
 resiliência|capacidade de se recuperar das dificuldades|resistência
 retidão|qualidade de quem age sempre com honestidade e justiça|honestidade
 retórica|arte de falar bem; discurso vazio de conteúdo|oratória
+retroalimentação|processo em que o resultado de uma ação volta a influenciar o próprio sistema ou comportamento, reforçando-o|feedback
+ruminar/rumina/ruminam/ruminou/ruminaram/ruminado/ruminando|pensar muitas vezes e de forma insistente sobre um problema, uma mágoa ou um assunto|remoer, cismar
 sagaz|esperto, que percebe depressa|astuto
 sarcasmo|ironia cruel e mordaz|zombaria
 saudade|sentimento de falta de alguém ou de algo ausente|nostalgia
@@ -295,7 +321,9 @@ sinergia|ação conjunta em que os elementos produzem um efeito combinado|cooper
 sofisma|argumento enganoso com aparência de verdade|falácia
 solipsismo|posição filosófica segundo a qual só a própria consciência é certa ou diretamente conhecida|subjetivismo
 sovina|pessoa que evita gastar dinheiro, mesmo quando é preciso|avarento, forreta
+subjacente|que está por baixo ou escondido, servindo de base ou de causa não evidente para algo|oculto, implícito
 subjetivo/subjectivo|que depende da opinião ou do sentimento de cada um|pessoal
+subjugado/dominado|que foi submetido ao poder, ao domínio ou ao controlo de outro|submetido
 sublime|elevado, de grandeza notável|grandioso
 subtexto|significado implícito que existe por trás do que é dito ou mostrado|sentido oculto
 sucedâneo|coisa que substitui outra ou serve como alternativa|substituto
@@ -311,6 +339,7 @@ termodinâmica|ramo da física que estuda calor, trabalho, energia e suas transf
 ternura|afeto delicado e carinhoso|meiguice
 tirania|poder exercido de forma cruel e sem limites|despotismo
 torpor|estado de falta de energia ou sensibilidade|entorpecimento
+transitoriedade|qualidade do que é passageiro, temporário ou de curta duração|brevidade
 transitório|que passa depressa|temporário
 transverberação|experiência de emoção ou fervor tão intenso que parece atravessar o ser|arrebatamento
 trivial|sem importância; vulgar|banal
