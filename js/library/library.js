@@ -16,6 +16,6 @@ async function renderLib(){let bs=[];
     const x=d.querySelector('.del');
     d.onclick=()=>openBook(b);
     x.onclick=async e=>{e.stopPropagation();
-      if(x.dataset.c){await del(b.id);Cloud.remove(b.id);renderLib()}
+      if(x.dataset.c){await del(b.id);Cloud.remove(b.id);renderLib();toast('Livro removido. Os seus trechos e notas ficam guardados.',3600)}
       else{x.dataset.c=1;x.classList.add('ask');x.textContent='Apagar?';setTimeout(()=>{if(x.isConnected){delete x.dataset.c;x.classList.remove('ask');x.innerHTML=TRASH}},3000)}};
     L.append(d)})}
