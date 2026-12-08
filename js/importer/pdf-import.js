@@ -1,11 +1,12 @@
 /* DMRead – Importação e processamento de PDF */
 /* importação */
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-$('#f').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+/* importa um PDF já lido em memória (ArrayBuffer). Chamado por intake.js, depois de verificar duplicados */
+async function importPdf(data,fname,meta={}){
   const m=$('#msg');m.textContent='Lendo o PDF…';
   const nb=(await all().catch(()=>[])).length;if(S.max&&nb>=S.max){m.textContent='Limite de '+S.max+' livros atingido. Apague um livro ou aumente o limite no menu ⋮.';return}
   try{
-    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    const pdf=await pdfjsLib.getDocument({data}).promise;
     const ol=await readOutline(pdf);
     let cover='';try{const p1=await pdf.getPage(1),v1=p1.getViewport({scale:1}),vp=p1.getViewport({scale:220/v1.width}),cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
       await p1.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;cover=cv.toDataURL('image/jpeg',.72)}catch(e){}
@@ -43,7 +44,9 @@ $('#f').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!fi
     const lim=Math.max(3,pages.length*.05);pages.forEach(p=>{p.ls=p.ls.filter(l=>!(edge(p,l)&&(ec.get(nzs(l.t))||0)>=lim))});
     hs.sort((x,y)=>x-y);const med=hs[Math.floor(hs.length/2)]||10,blocks=buildBlocks(pages,ol,med);
     if(blocks.length<3)throw new Error('Pouco texto encontrado. O PDF pode ser escaneado.');
-    const b={id:'b'+Date.now(),title:file.name.replace(/\.pdf$/i,''),blocks,cover,pos:0,n:blocks.length,fav:[],t:Date.now()};
+    const b={id:'b'+Date.now(),title:fname.replace(/\.pdf$/i,''),hash:meta.hash||'',size:meta.size||0,blocks,cover,pos:0,n:blocks.length,fav:[],t:Date.now()};
+    const rec=await restoreUser(b).catch(()=>false);
     try{await putContent(b);await put(b)}catch(e){}Cloud.pushBook(b);
-    m.textContent='';await renderLib();openBook(b)
-  }catch(err){m.textContent='Não foi possível importar: '+err.message}};
+    m.textContent='';await renderLib();openBook(b);if(rec)toast('Recuperámos os seus trechos, notas e a posição de leitura.',4200)
+  }catch(err){m.textContent=friendlyErr(err)}}
+const friendlyErr=err=>err&&err.name==='PasswordException'?'Este PDF está protegido por palavra-passe. Retire a proteção e tente de novo.':err&&err.name==='InvalidPDFException'?'O ficheiro está corrompido ou não é um PDF válido.':'Não foi possível importar: '+((err&&err.message)||'erro desconhecido');
