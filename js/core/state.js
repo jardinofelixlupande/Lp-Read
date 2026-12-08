@@ -1,6 +1,7 @@
 /* DMRead – Estado, configurações e aparência (cores da barra do sistema incluídas) */
 const $=s=>document.querySelector(s);
 const cleanTitle=t=>String(t||'').replace(/\.pdf$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
+const elt=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const toast=(t,ms=2200)=>{const e=$('#toast');if(!e)return;e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms)};
 let S={dw:1,known:[],vocab:[],max:10,al:'justify',mode:'scroll',theme:'auto',ff:'Georgia,serif',sz:19,lh:1.7,mr:20,bg:''},cur=null;
 try{Object.assign(S,JSON.parse(localStorage.getItem('S')||'{}'))}catch(e){}
@@ -10,9 +11,12 @@ const isDark=c=>lum(c)<.18;
 /* cor de fundo escolhida pelo leitor: o texto passa a ter sempre o melhor contraste (preto ou claro) */
 const pickText=bg=>{const L=lum(bg),d='#1c1a17',l='#f2ece0';return (L+.05)/(lum(d)+.05)>=(lum(l)+.05)/(L+.05)?d:l};
 /* no APK com edge-to-edge usa as margens do sistema; no resto (navegador, Android antigo) o sistema já reserva a barra */
-function insets(){if(!innerHeight)return;const edge=Math.abs(screen.height-innerHeight)<12,r=document.documentElement.style;
-  r.setProperty('--sat',edge?'var(--safe-area-inset-top,env(safe-area-inset-top,0px))':'0px');
-  r.setProperty('--sab',edge?'var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))':'0px')}
+/* margens do sistema: medidas no arranque e FIXADAS (px). Notificações, teclado ou barras temporárias já não mexem no cabeçalho. */
+const INS={edge:false,sat:0,sab:0,locked:false};
+function measure(side){const p=document.createElement('div');p.style.cssText='position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;height:var(--safe-area-inset-'+side+',env(safe-area-inset-'+side+',0px))';document.body.append(p);const h=p.getBoundingClientRect().height;p.remove();return h}
+function insets(){if(INS.locked||!innerHeight)return;INS.edge=Math.abs(screen.height-innerHeight)<12;INS.sat=measure('top');INS.sab=measure('bottom');
+  const r=document.documentElement.style;r.setProperty('--sat',(INS.edge?INS.sat:0)+'px');r.setProperty('--sab',(INS.edge?INS.sab:0)+'px')}
+const lockInsets=()=>{if(INS.edge&&!INS.sat)return false;INS.locked=true;return true};
 /* a barra de estado acompanha a cor do cabeçalho */
 function paintBars(){const bar=getComputedStyle(document.documentElement).getPropertyValue('--bar').trim(),m=document.querySelector('meta[name=theme-color]'),dk=isDark(bar);
   if(m&&bar)m.content=bar;
