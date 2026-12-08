@@ -17,11 +17,11 @@ async function openBook(meta){const m=$('#msg');m.textContent='A abrir…';const
   try{b=await ensureContent(meta)}catch(e){}
   if(!b||!b.blocks){m.textContent='Não foi possível abrir este livro. Importe-o de novo.';return}
   m.textContent='';if(old){try{await putContent(b);await put(b)}catch(e){}}
-  cur=b;hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();
+  if(!b.marks)b.marks=[];cur=b;hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();
   $('#lib').hidden=true;$('#rd').hidden=false;$('#tt').textContent=cleanTitle(b.title);
   Nav.push('reader',closeBook);WIN={a:0,b:0};
   requestAnimationFrame(()=>{goTo(b.pos);prog()});renderFav()}
-async function closeBook(){clearTimeout(tm);try{await put(cur)}catch(e){}cur=null;WIN={a:0,b:0};$('#txt').replaceChildren();hideSheets();$('#iv').hidden=true;$('#rd').hidden=true;$('#lib').hidden=false;renderLib()}
+async function closeBook(){clearTimeout(tm);try{await put(cur)}catch(e){}cur=null;WIN={a:0,b:0};$('#txt').replaceChildren();hideSheets();$('#iv').hidden=true;$('#rd').hidden=true;$('#lib').hidden=false;renderLib();if(typeof showPane==='function')showPane(tab)}
 function topIdx(){const ch=$('#txt').children,p=paged();if(!ch.length)return WIN.a;
   const y=p?pg*strideW()-2:$('#sc').scrollTop-padT()+off();let lo=0,hi=ch.length-1;
   while(lo<hi){const m=(lo+hi)>>1;(p?ch[m].offsetLeft:ch[m].offsetTop)<y?lo=m+1:hi=m}return WIN.a+lo}
@@ -61,8 +61,17 @@ $('#sc').onclick=ev=>{if(Date.now()-sw.end<350||getSelection().toString().trim()
   if(paged()&&(ev.clientX<innerWidth*.22||ev.clientX>innerWidth*.78)){setPage(pg+(ev.clientX<innerWidth/2?-1:1));return}
   $('#bt').hidden=!$('#bt').hidden};
 $('#bk').onclick=()=>Nav.back();
-function renderFav(){const l=$('#fl');l.innerHTML=cur.fav.length?'':'<p style="opacity:.7">Selecione um trecho no texto (segure e arraste) e toque em Favoritar.</p>';
-  cur.fav.forEach(f=>{const d=document.createElement('div');d.className='fv';d.innerHTML='<span></span><button>Ir</button><button>Remover</button>';
-    d.querySelector('span').textContent=f.s;const [g,r]=d.querySelectorAll('button');
-    g.onclick=()=>{closeSheets();jump(f.i)};
-    r.onclick=async()=>{cur.fav=cur.fav.filter(x=>x!==f);try{await put(cur)}catch(e){}renderFav();repaint(f.i)};l.append(d)})}
+function renderFav(){const l=$('#fl');l.textContent='';const key=userKey(cur);
+  if(cur.marks.length){l.append(elt('h3','bt','Marcadores'));
+    cur.marks.forEach(m=>{const d=elt('div','fv');d.append(elt('span','',m.s||'(marcador)'));
+      const g=elt('button','','Ir');g.onclick=()=>{closeSheets();jump(m.i)};
+      const x=elt('button','','Remover');x.onclick=async()=>{cur.marks=cur.marks.filter(y=>y!==m);try{await put(cur)}catch(e){}renderFav()};
+      d.append(g,x);l.append(d)})}
+  l.append(elt('h3','bt','Trechos'));
+  if(!cur.fav.length)l.append(elt('p','emp','Selecione um trecho no texto (segure e arraste) e toque em Favoritar.'));
+  cur.fav.forEach(f=>{const d=elt('div','fv');d.style.flexWrap='wrap';d.append(elt('span','',f.s));
+    if(f.n){const n=elt('span','nt',f.n);n.style.flexBasis='100%';d.append(n)}
+    if(!f.lost){const g=elt('button','','Ir');g.onclick=()=>{closeSheets();jump(f.i)};d.append(g)}
+    const nb=elt('button','',f.n?'Editar nota':'Nota');nb.onclick=()=>editNote(key,f);
+    const r=elt('button','','Remover');r.onclick=async()=>{cur.fav=cur.fav.filter(x=>x!==f);try{await put(cur)}catch(e){}renderFav();repaint(f.i)};
+    d.append(nb,r);l.append(d)})}
