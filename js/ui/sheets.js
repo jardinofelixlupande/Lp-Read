@@ -1,6 +1,6 @@
 /* DMRead – Painéis (bottom sheets): modais com fundo escurecido.
    Bloqueiam os gestos por baixo. Fecham ao tocar fora, ao arrastar para baixo em QUALQUER ponto do painel, em "Fechar" ou no botão voltar. */
-const SHEETS='#sh,#fs,#ss,#mn,#ts,#wd,#vc';
+const SHEETS='#sh,#fs,#ss,#mn,#ts,#wd,#vc,#ex,#nt';
 const hideSheets=()=>{document.querySelectorAll(SHEETS).forEach(s=>{s.hidden=true;s.style.transform='';s.style.transition=''});$('#scrim').hidden=true;document.documentElement.classList.remove('sh')};
 const sheetOpen=()=>!$('#scrim').hidden;
 const closeSheets=()=>{hideSheets();Nav.pop('sheet')};
