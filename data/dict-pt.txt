@@ -1,5 +1,9 @@
 # DMRead – dicionário embutido. Uma palavra por linha:  palavra/variante | definição | sinónimo
 # Linhas com erro são ignoradas (não estragam o resto). Pode acrescentar à vontade, em qualquer ordem.
+Mesolítico/Mesolítica|relativo ao Mesolítico, período da Pré-História entre o Paleolítico e o Neolítico|pré-histórico
+narcótico/narcóticos|substância que provoca sonolência ou entorpecimento e pode aliviar a dor; também designa, em uso comum, certas drogas que alteram a consciência|entorpecente
+sincopado/sincopada|que apresenta interrupções ou acentos fora do ritmo esperado; na música, que desloca a acentuação rítmica|irregular, entrecortado
+têmpora/têmporas|cada uma das regiões laterais da cabeça, entre a testa e a orelha|região temporal
 à revelia|sem conhecimento ou consentimento da pessoa envolvida|às escondidas
 abissal|imensamente profundo; que parece não ter fundo|insondável
 abnegação|renúncia aos próprios interesses em favor de outros|sacrifício, altruísmo
