@@ -20,8 +20,8 @@ async function openBook(meta){const m=$('#msg');m.textContent='A abrir…';const
   if(!b.marks)b.marks=[];cur=b;hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();
   $('#lib').hidden=true;$('#rd').hidden=false;$('#tt').textContent=cleanTitle(b.title);
   Nav.push('reader',closeBook);WIN={a:0,b:0};
-  requestAnimationFrame(()=>{goTo(b.pos);prog()});renderFav()}
-async function closeBook(){clearTimeout(tm);try{await put(cur)}catch(e){}cur=null;WIN={a:0,b:0};$('#txt').replaceChildren();hideSheets();$('#iv').hidden=true;$('#rd').hidden=true;$('#lib').hidden=false;renderLib();if(typeof showPane==='function')showPane(tab)}
+  requestAnimationFrame(()=>{try{goTo(b.pos);prog()}catch(e){console.error(e);toast('Não foi possível abrir este livro. Importe-o de novo.',4500);Nav.back()}});renderFav()}
+async function closeBook(){clearTimeout(tm);try{Cloud.flush()}catch(e){}try{await put(cur)}catch(e){}cur=null;WIN={a:0,b:0};$('#txt').replaceChildren();hideSheets();$('#iv').hidden=true;$('#rd').hidden=true;$('#lib').hidden=false;renderLib();if(typeof showPane==='function')showPane(tab)}
 function topIdx(){const ch=$('#txt').children,p=paged();if(!ch.length)return WIN.a;
   const y=p?pg*strideW()-2:$('#sc').scrollTop-padT()+off();let lo=0,hi=ch.length-1;
   while(lo<hi){const m=(lo+hi)>>1;(p?ch[m].offsetLeft:ch[m].offsetTop)<y?lo=m+1:hi=m}return WIN.a+lo}

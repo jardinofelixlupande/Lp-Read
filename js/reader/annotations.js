@@ -11,16 +11,15 @@ function paint(e,k,i){const R=[];
   e.innerHTML=h+esc(k.t.slice(p))}
 const repaint=i=>{const e=blockEl(i);if(e&&cur.blocks[i].k!=='f')paint(e,cur.blocks[i],i)};
 /* ao tocar nos botões Favoritar/Significado a seleção não pode ser desfeita antes do toque ser tratado */
-let sfLock=0,asLast=0,asT=0,selfExt=false;
+let sfLock=0,asLast=0,asT=0,asStart=0,selfExt=false;
 const focusRect=s=>{if(!s.focusNode)return null;try{const r=document.createRange();r.setStart(s.focusNode,s.focusOffset);r.collapse(true);const b=r.getBoundingClientRect();return b.height?b:null}catch(e){return null}};
 /* arrastar o seletor até à borda: a rolagem acompanha e a seleção cresce (modo rolagem) */
-function autoScroll(){clearTimeout(asT);const s=getSelection();if(!cur||paged()||!s.rangeCount||s.isCollapsed||Date.now()-asLast>900)return;
+function autoScroll(){clearTimeout(asT);const s=getSelection();
+  if(!cur||paged()||!s.rangeCount||s.isCollapsed||Date.now()-asLast>450){asStart=0;return}
   const fr=focusRect(s);if(!fr)return;const top=$('#tb').getBoundingClientRect().bottom+28,bot=innerHeight-110;let dy=0;
-  if(fr.bottom>bot)dy=Math.min(18,(fr.bottom-bot)/4+3);else if(fr.top<top)dy=-Math.min(18,(top-fr.top)/4+3);
-  if(!dy)return;$('#sc').scrollTop+=dy;
-  const p=document.caretRangeFromPoint?document.caretRangeFromPoint(fr.left,dy>0?innerHeight-100:top+4):null;
-  if(p&&$('#txt').contains(p.startContainer)){selfExt=true;try{s.extend(p.startContainer,p.startOffset)}catch(e){}setTimeout(()=>selfExt=false,80)}
-  asT=setTimeout(autoScroll,16)}
+  if(fr.bottom>bot)dy=Math.min(16,(fr.bottom-bot)/5+3);else if(fr.top<top)dy=-Math.min(16,(top-fr.top)/5+3);
+  if(!dy){asStart=0;return}if(!asStart)asStart=Date.now();if(Date.now()-asStart>2500)return;   // só rola, nunca altera a seleção; no máximo 2,5 s por gesto
+  $('#sc').scrollTop+=dy;asT=setTimeout(autoScroll,16)}
 document.addEventListener('selectionchange',()=>{if(Date.now()<sfLock)return;if(!selfExt)asLast=Date.now();const s=getSelection(),t=s.toString().trim();
   if(!cur||!t||!s.anchorNode){$('#sf').hidden=true;return}
   const n=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement,b=n&&n.closest('[data-i]');
@@ -32,6 +31,7 @@ document.addEventListener('selectionchange',()=>{if(Date.now()<sfLock)return;if(
   autoScroll()});
 $('#sf').onpointerdown=e=>{e.preventDefault();sfLock=Date.now()+1500};
 $('#sf1').onclick=async()=>{if(!lastSel||!lastSel.length)return;
+  const tot=lastSel.reduce((n,p)=>n+p.s.length,0);if(lastSel.length>6||tot>1500){sfLock=0;getSelection().removeAllRanges();$('#sf').hidden=true;toast('Seleção demasiado longa. Escolha um trecho menor (até cerca de 1500 caracteres).',4000);return}
   lastSel.forEach(p=>{if(!cur.fav.some(f=>f.i===p.i&&f.a===p.a&&f.b===p.b))cur.fav.push({...p,t:Date.now()})});
   sfLock=0;getSelection().removeAllRanges();$('#sf').hidden=true;lastSel.forEach(p=>repaint(p.i));renderFav();try{await put(cur)}catch(e){}};
 /* busca: o texto normalizado de cada bloco é preparado uma vez por livro; a pesquisa espera o fim da escrita */

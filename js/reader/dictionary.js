@@ -29,7 +29,7 @@ const repaintAll=()=>{if(cur)for(let i=WIN.a;i<WIN.b;i++)repaint(i)};
 let wcur=null;
 function openWord(el){const key=el.dataset.w,[d,s]=DENT.get(key).split(' | '),b=el.closest('[data-i]'),i=+b.dataset.i,t=cur.blocks[i].t,
     a=Math.max(0,t.indexOf(el.textContent)),ctx=(a>60?'…':'')+t.slice(Math.max(0,a-60),a+el.textContent.length+60)+'…';
-  wcur={key,ctx,d:''};$('#wt').textContent=key;$('#wdf').textContent=d;$('#wsy').textContent=s?'Sinónimo: '+s:'';$('#wcx').textContent=ctx;openSheet('#wd')}
+  wcur={key,ctx,d:''};$('#ws').disabled=false;$('#wr').hidden=true;$('#wt').textContent=key;$('#wdf').textContent=d;$('#wsy').textContent=s?'Sinónimo: '+s:'';$('#wcx').textContent=ctx;openSheet('#wd')}
 const afterWord=()=>{closeSheets();repaintAll()};
 $('#ws').onclick=()=>{if(!S.vocab.some(v=>v.w===wcur.key))S.vocab.push({w:wcur.key,c:wcur.ctx,d:wcur.d||'',t:Date.now()});saveS();afterWord()};
 function openVocab(){const l=$('#vl');l.innerHTML=S.vocab.length?'':'<p style="opacity:.7">Ainda não guardou nenhuma palavra. Toque numa palavra sublinhada e escolha Guardar.</p>';
@@ -42,13 +42,20 @@ $('#mi-voc').onclick=openVocab;
 $('#dwt').onchange=()=>{S.dw=+$('#dwt').value;saveS();repaintAll()};
 
 /* Significado de qualquer palavra: Dicionário Aberto (online, domínio público), com cache no aparelho */
+/* Significado de qualquer palavra: Dicionário Aberto (online, domínio público), com cache no aparelho */
 async function lookup(w){const k='dc_'+dn(w);try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c)return c}catch(e){}
-  const r=await fetch('https://api.dicionario-aberto.net/word/'+encodeURIComponent(w.toLowerCase()));if(!r.ok)throw Error('sem resposta');
+  if(!navigator.onLine)throw Object.assign(new Error('offline'),{code:'offline'});
+  const r=await fetchT('https://api.dicionario-aberto.net/word/'+encodeURIComponent(w.toLowerCase()),{},9000);
+  if(!r.ok)throw Object.assign(new Error('http '+r.status),{code:'http'});
   const j=await r.json(),defs=[];(Array.isArray(j)?j:[]).forEach(e=>((e.xml||'').match(/<def>[\s\S]*?<\/def>/g)||[]).forEach(x=>defs.push(x.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim())));
   const c=defs.filter(Boolean).slice(0,3);if(c.length)try{localStorage.setItem(k,JSON.stringify(c))}catch(e){}return c}
-$('#sf2').onclick=async()=>{const w=lastSel&&lastSel[0]&&lastSel[0].s;if(!w)return;const bt=cur.blocks[lastSel[0].i].t,a=Math.max(0,bt.indexOf(w));
+function showLookup(w){$('#wdf').style.whiteSpace='pre-line';$('#wdf').textContent='A procurar…';$('#wr').hidden=true;$('#ws').disabled=true;
+  lookup(w).then(d=>{wcur.d=d.join(' ');
+    if(d.length){$('#wdf').textContent=d.map((x,n)=>(d.length>1?(n+1)+'. ':'')+x).join('\n');$('#ws').disabled=false}
+    else $('#wdf').textContent='Este dicionário não tem a palavra «'+w+'». Não é possível guardá-la sem definição.'})
+  .catch(e=>{$('#wdf').textContent=netErr(e)+' Verifique a ligação e toque em «Tentar novamente». Só é possível guardar a palavra depois de obter a definição.';$('#wr').hidden=false})}
+$('#wr').onclick=()=>showLookup(wcur.word);
+$('#sf2').onclick=()=>{const w=lastSel&&lastSel[0]&&lastSel[0].s;if(!w)return;const bt=cur.blocks[lastSel[0].i].t,a=Math.max(0,bt.indexOf(w));
   getSelection().removeAllRanges();$('#sf').hidden=true;
-  wcur={key:w.toLowerCase(),ctx:(a>60?'…':'')+bt.slice(Math.max(0,a-60),a+w.length+60)+'…',d:''};
-  $('#wt').textContent=w;$('#wdf').textContent='A procurar…';$('#wsy').textContent='';$('#wcx').textContent=wcur.ctx;$('#wdf').style.whiteSpace='pre-line';openSheet('#wd');
-  try{const d=await lookup(w);wcur.d=d.join(' ');$('#wdf').textContent=d.length?d.map((x,n)=>(d.length>1?(n+1)+'. ':'')+x).join('\n'):'Sem definição neste dicionário.'}
-  catch(e){$('#wdf').textContent='Não foi possível consultar. Precisa de internet.'}};
+  wcur={key:w.toLowerCase(),word:w,ctx:(a>60?'…':'')+bt.slice(Math.max(0,a-60),a+w.length+60)+'…',d:''};
+  $('#wt').textContent=w;$('#wsy').textContent='';$('#wcx').textContent=wcur.ctx;openSheet('#wd');showLookup(w)};
