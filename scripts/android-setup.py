@@ -27,12 +27,19 @@ FILTERS="""
             </intent-filter>
         """
 mp=A+'AndroidManifest.xml';m=rd(mp)
+if 'REQUEST_INSTALL_PACKAGES' not in m:m=m.replace('<application','    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n\n    <application',1)
 mm=re.search(r'(<activity\b[^>]*android:name="[^"]*MainActivity"[^>]*>)(.*?)(</activity>)',m,re.S)
 if not mm:fail('MainActivity não encontrada em AndroidManifest.xml')
 tag,body,end=mm.groups()
 if 'android:launchMode' not in tag:tag=tag[:-1]+' android:launchMode="singleTask">'
 if 'application/pdf' not in body:body=body.rstrip()+'\n'+FILTERS
 wr(mp,m[:mm.start()]+tag+body+end+m[mm.end():]);print('manifesto: filtros PDF ok')
+# 2b) FileProvider: a cache tem de estar nos caminhos partilháveis (instalação da atualização)
+fp=A+'res/xml/file_paths.xml';os.makedirs(A+'res/xml',exist_ok=True)
+if os.path.exists(fp):
+    x=rd(fp)
+    if '<cache-path' not in x:wr(fp,x.replace('</paths>','    <cache-path name="dm_cache" path="." />\n</paths>'));print('file_paths: cache-path acrescentado')
+else:wr(fp,'<?xml version="1.0" encoding="utf-8"?>\n<paths xmlns:android="http://schemas.android.com/apk/res/android">\n    <cache-path name="dm_cache" path="." />\n    <external-path name="my_images" path="." />\n</paths>\n');print('file_paths criado')
 # 3) arranque: remove o splash.png padrão do Capacitor e usa o do DMRead (fundo + ícone centrado)
 for p in glob.glob(A+'res/drawable*/splash*.png'):os.remove(p);print('removido',p)
 if not os.path.exists(A+'res/drawable-nodpi/dm_splash_icon.png'):fail('falta android-res/drawable-nodpi/dm_splash_icon.png')
@@ -50,5 +57,5 @@ else:print('AVISO: estilo AppTheme.NoActionBarLaunch não encontrado')
 # 4) versão (lida do package.json)
 v=json.load(open('package.json'))['version'];a,b,c=[int(x) for x in v.split('.')];gp='android/app/build.gradle'
 if os.path.exists(gp):
-    g=rd(gp);g=re.sub(r'versionCode\s+\d+','versionCode %d'%(a*10000+b*100+c),g,1);g=re.sub(r'versionName\s+"[^"]*"','versionName "%s"'%v,g,1);wr(gp,g);print('versão',v)
+    g=rd(gp);g=re.sub(r'versionCode\s+\d+','versionCode %d'%(a*10000000+b*100000+c*1000+min(int(os.environ.get('BUILD') or 0),999)),g,1);g=re.sub(r'versionName\s+"[^"]*"','versionName "%s"'%v,g,1);wr(gp,g);print('versão',v)
 else:print('AVISO: build.gradle não encontrado')
