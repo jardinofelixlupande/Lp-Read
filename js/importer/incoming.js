@@ -7,9 +7,10 @@ const incSeen=new Set();let incQueue=Promise.resolve();
 async function handleIncoming(f){
   if(!f)return;if(f.error){toast(INC_MSG[f.error]||INC_MSG.read_failed,4500);return}
   if(!f.path||incSeen.has(f.path))return;incSeen.add(f.path);
+  Busy.show('A receber o PDF…',cleanTitle(f.name||''));
   try{const r=await fetch(Capacitor.convertFileSrc('file://'+f.path));if(!r.ok)throw new Error('leitura');
     await intake(await r.arrayBuffer(),f.name||'documento.pdf',{ask:true})}
-  catch(e){toast(INC_MSG.read_failed,4500)}
+  catch(e){console.error(e);Busy.fail(INC_MSG.read_failed)}
   finally{try{await Incoming.discard({path:f.path})}catch(e){}}}
 const onIncoming=f=>{incQueue=incQueue.then(()=>handleIncoming(f)).catch(()=>{})};   // um documento de cada vez
 let Incoming=null;

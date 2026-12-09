@@ -17,9 +17,9 @@ function askImport(buf,name,hash,size){exPend={buf,name,hash,size};$('#exn').tex
   $('#exs').textContent=(size/1048576).toFixed(1)+' MB · Este PDF ainda não está na sua biblioteca.';openSheet('#ex')}
 $('#exi').onclick=async()=>{const p=exPend;exPend=null;closeSheets();if(!p)return;await leaveReader();importPdf(p.buf,p.name,{hash:p.hash,size:p.size})};
 /* ask=true: documento vindo de fora (Android) – pergunta antes de importar um livro novo */
-async function intake(buf,name,{ask=false}={}){const hash=await hashBuf(buf),size=buf.byteLength,dup=await findDup(hash,name);
+async function intake(buf,name,{ask=false}={}){const hash=await hashBuf(buf),size=buf.byteLength,dup=await findDup(hash,name);Busy.hide();
   if(dup){toast('Este livro já está na biblioteca');return reopen(dup)}
   if(ask)return askImport(buf,name,hash,size);
   return importPdf(buf,name,{hash,size})}
-$('#f').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#msg').textContent='A ler o ficheiro…';
-  try{await intake(await f.arrayBuffer(),f.name)}catch(err){$('#msg').textContent='Não foi possível ler o ficheiro.'}};
+$('#f').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;Busy.show('A ler o ficheiro…',cleanTitle(f.name));
+  try{await intake(await f.arrayBuffer(),f.name)}catch(err){console.error(err);Busy.fail('Não foi possível ler o ficheiro. Se for muito grande, feche outras aplicações e tente de novo.')}};
