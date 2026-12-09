@@ -7,6 +7,11 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.t
 setTimeout(()=>{if(!lockInsets())setTimeout(()=>{insets();lockInsets()},3000)},2600);
 const reInsets=()=>{INS.locked=false;setTimeout(()=>{insets();setTimeout(lockInsets,700)},400)};
 addEventListener("orientationchange",reInsets);try{screen.orientation.addEventListener("change",reInsets)}catch(e){}
-all().then(bs=>Promise.all(bs.map(putUser))).catch(()=>{});   // copia dados de livros antigos para o armazém de dados do utilizador
+/* livros antigos: cria o registo de dados do utilizador só onde ainda não existe */
+Promise.all([all(),allUsers()]).then(([bs,us])=>{const k=new Set(us.map(u=>u.key));return Promise.all(bs.filter(b=>!k.has(userKey(b))).map(putUser))}).catch(()=>{});
 Cloud.init();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+/* atualizações: no APK pergunta ao GitHub; no navegador deteta o novo service worker */
+setTimeout(()=>{upChecked=Date.now();checkUpdate(false)},3500);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-upChecked>1800000){upChecked=Date.now();checkUpdate(false)}});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").then(reg=>{reg.addEventListener("updatefound",()=>{const w=reg.installing;
+  if(w)w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller&&!isApp){upInfo={web:true,mandatory:false};showUpdate()}})})}).catch(()=>{});
