@@ -15,17 +15,37 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Preparar a pasta www
+      - name: Verificar arquivos do projeto
+        run: |
+          for f in scripts/android-setup.py android-src/MainActivity.java android-src/IncomingPlugin.java android-src/UpdaterPlugin.java android-res/drawable-nodpi/dm_splash_icon.png data/dict-pt.txt package.json capacitor.config.json js/core/version.js firebase/firebase-config.js; do
+            test -f "$f" || { echo "FALTA no repositório: $f"; exit 1; }
+          done
+      - name: Exigir a chave de assinatura (sem ela as atualizações não instalam por cima)
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then
+            echo "ERRO: falta o segredo KEYSTORE_B64 (Settings > Secrets and variables > Actions)."
+            echo "Sem ele, cada APK tem uma assinatura diferente e o Android recusa atualizar por cima."
+            exit 1
+          fi
+      - name: Preparar a pasta www (pdf.js local, funciona offline)
         run: |
           npm install --no-audit --no-fund
           mkdir -p www/vendor
           cp -r index.html manifest.webmanifest sw.js css icons js firebase data www/
-          cp node_modules/pdfjs-dist/build/pdf.min.js node_modules/pdfjs-dist/build/pdf.worker.min.js www/vendor/
+          SRC=node_modules/pdfjs-dist/legacy/build
+          [ -f "$SRC/pdf.min.js" ] || SRC=node_modules/pdfjs-dist/build
+          cp "$SRC/pdf.min.js" "$SRC/pdf.worker.min.js" www/vendor/
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js#vendor/pdf.min.js#; s# crossorigin="anonymous"##' www/index.html
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js#vendor/pdf.worker.min.js#' www/js/importer/pdf-import.js
+          sed -i "s/__BUILD__/${{ github.run_number }}/" www/js/core/version.js
           grep -q "vendor/pdf.min.js" www/index.html
           grep -q "vendor/pdf.worker.min.js" www/js/importer/pdf-import.js
+          grep -q "build:Number('${{ github.run_number }}')" www/js/core/version.js
       - name: Criar o projeto Android
+        env:
+          BUILD: ${{ github.run_number }}
         run: |
           npx cap add android
           cp -r android-res/. android/app/src/main/res/
@@ -35,7 +55,8 @@ jobs:
         env:
           KS: ${{ secrets.KEYSTORE_B64 }}
         run: |
-          if [ -n "$KS" ]; then mkdir -p ~/.android; echo "$KS" | base64 -d > ~/.android/debug.keystore; echo "Chave fixa em uso"; else echo "SEM chave fixa"; fi
+          mkdir -p ~/.android
+          echo "$KS" | base64 -d > ~/.android/debug.keystore
       - name: Compilar o APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
@@ -43,5 +64,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk LPRead.apk
-          gh release create "v1.0.${{ github.run_number }}" LPRead.apk --latest --title "LPRead v1.0.${{ github.run_number }}" --notes "APK para Android."
+          VER=$(node -p "require('./package.json').version")
+          cp android/app/build/outputs/apk/debug/app-debug.apk DMRead.apk
+          gh release create "v${VER}-${{ github.run_number }}" DMRead.apk --latest --title "DMRead ${VER} (compilação ${{ github.run_number }})" --notes "Atualização do DMRead. Abra o app e toque em Atualizar, ou instale este APK por cima da versão atual: os seus livros e dados não são apagados."
