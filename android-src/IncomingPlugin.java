@@ -1,6 +1,16 @@
 package __PKG__;
 
 import android.content.ClipData;
+import android.content.ContentValues;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import java.security.MessageDigest;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import java.io.RandomAccessFile;
+import java.util.Arrays;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -182,5 +192,111 @@ public class IncomingPlugin extends Plugin {
             }
         }
         call.resolve();
+    }
+
+    /** Impressão digital (8 caracteres) do certificado que assinou esta instalação: igual em todas as versões = atualiza por cima. */
+    private String signature() {
+        try {
+            Signature[] sigs;
+            if (Build.VERSION.SDK_INT >= 28) {
+                PackageInfo pi = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
+                sigs = pi.signingInfo.getApkContentsSigners();
+            } else {
+                PackageInfo pi = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), PackageManager.GET_SIGNATURES);
+                sigs = pi.signatures;
+            }
+            byte[] d = MessageDigest.getInstance("SHA-256").digest(sigs[0].toByteArray());
+            StringBuilder sb = new StringBuilder();
+            for (int k = 0; k < 4; k++) sb.append(String.format("%02X", d[k]));
+            return sb.toString();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    @PluginMethod
+    public void ping(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("ok", true);
+        r.put("sig", signature());
+        synchronized (pending) {
+            r.put("pending", pending.size());
+        }
+        call.resolve(r);
+    }
+
+    /** Leitura em blocos (alternativa à leitura direta quando o servidor local do WebView não serve o ficheiro). */
+    @PluginMethod
+    public void readChunk(PluginCall call) {
+        try {
+            File f = new File(call.getString("path"));
+            File parent = f.getParentFile();
+            if (parent == null || !"incoming".equals(parent.getName())) {
+                call.reject("caminho");
+                return;
+            }
+            int off = call.getInt("offset", 0);
+            int len = call.getInt("length", 1048576);
+            RandomAccessFile raf = new RandomAccessFile(f, "r");
+            try {
+                raf.seek(off);
+                byte[] buf = new byte[len];
+                int n = raf.read(buf);
+                if (n < 0) n = 0;
+                JSObject r = new JSObject();
+                r.put("data", Base64.encodeToString(Arrays.copyOf(buf, n), Base64.NO_WRAP));
+                call.resolve(r);
+            } finally {
+                raf.close();
+            }
+        } catch (Exception e) {
+            call.reject(e.getClass().getSimpleName());
+        }
+    }
+
+    /** Grava um ficheiro de texto em Transferências (backup). */
+    @PluginMethod
+    public void saveFile(PluginCall call) {
+        try {
+            String name = call.getString("name", "dmread-backup.json");
+            String text = call.getString("text");
+            if (text == null) {
+                call.reject("vazio");
+                return;
+            }
+            byte[] data = text.getBytes("UTF-8");
+            JSObject r = new JSObject();
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+                v.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                ContentResolver cr = getContext().getContentResolver();
+                Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                if (uri == null) {
+                    call.reject("sem_destino");
+                    return;
+                }
+                OutputStream os = cr.openOutputStream(uri);
+                try {
+                    os.write(data);
+                } finally {
+                    os.close();
+                }
+                r.put("where", "Transferências");
+            } else {
+                File f = new File(getContext().getExternalFilesDir(null), name);
+                FileOutputStream os = new FileOutputStream(f);
+                try {
+                    os.write(data);
+                } finally {
+                    os.close();
+                }
+                r.put("where", f.getAbsolutePath());
+            }
+            call.resolve(r);
+        } catch (Exception e) {
+            call.reject(e.getClass().getSimpleName());
+        }
     }
 }
