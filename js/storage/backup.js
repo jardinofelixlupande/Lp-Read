@@ -1,7 +1,8 @@
 /* DMRead – Backup local (arquivo). A nuvem entra em js/cloud */
 async function exportBackup(){const bs=await all();for(const b of bs)await ensureContent(b);
-  const blob=new Blob([JSON.stringify({app:'DMRead',v:1,books:bs,settings:S,users:await allUsers()})],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dmread-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  const text=JSON.stringify({app:'DMRead',v:1,books:bs,settings:S,users:await allUsers()}),name='dmread-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  if(isApp&&Incoming){const r=await Incoming.saveFile({name,text});toast('Guardado em '+(r.where||'Transferências')+': '+name,4500);return bs.length}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return bs.length}
 async function importBackup(file){const d=JSON.parse(await file.text());if(!['DMRead','LPRead'].includes(d.app)||!Array.isArray(d.books))throw Error('arquivo não é do DMRead');
   for(const u of d.users||[])await tx('u','readwrite',s=>s.put(u));
