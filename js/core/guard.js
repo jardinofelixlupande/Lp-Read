@@ -1,6 +1,7 @@
-/* DMRead – Rede de segurança: um erro inesperado nunca deixa o utilizador sem explicação */
+/* DMRead – Rede de segurança: regista os erros e só avisa quando algo foi mesmo notado pelo utilizador.
+   Nada de avisos no arranque nem por falhas de rede ou de plugins em segundo plano. */
 if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...n){while(this.firstChild)this.removeChild(this.firstChild);this.append(...n)};
-let guardAt=0;
-const guardShow=m=>{if(Date.now()-guardAt<4000)return;guardAt=Date.now();toast('Algo correu mal. '+m,4500)};
-addEventListener('error',e=>{console.error(e.error||e.message);guardShow('Se se repetir, feche e abra o app.')});
-addEventListener('unhandledrejection',e=>{console.error(e.reason);guardShow('Tente de novo.')});
+const guardT0=Date.now();let guardAt=0;
+const quiet=m=>/not implemented|Failed to fetch|NetworkError|network|offline|dynamically imported|ResizeObserver|timeout|AbortError|Script error/i.test(m||'');
+addEventListener('error',e=>{console.error(e.error||e.message);if(quiet(e.message)||Date.now()-guardT0<8000||Date.now()-guardAt<6000)return;guardAt=Date.now();toast('Algo correu mal. Se se repetir, fecha e abre o app.',4000)});
+addEventListener('unhandledrejection',e=>{console.error(e.reason)});
