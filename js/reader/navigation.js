@@ -3,7 +3,7 @@
 let sres=[],sq='',sk=0,back=null;
 function selParts(s){if(!s.rangeCount)return[];const r=s.getRangeAt(0),ch=$('#txt').children,out=[];
   const blk=n=>{n=n.nodeType===1?n:n.parentElement;const b=n&&n.closest('[data-i]');return b&&$('#txt').contains(b)?+b.dataset.i:-1};
-  let i0=blk(r.startContainer),i1=blk(r.endContainer);if(i0<0&&i1<0)return[];if(i0<0)i0=i1;if(i1<0)i1=i0;i1=Math.min(i1,i0+15);
+  let i0=blk(r.startContainer),i1=blk(r.endContainer);if(i0<0&&i1<0)return[];if(i0<0)i0=i1;if(i1<0)i1=i0;i1=Math.min(i1,i0+40);
   const off=(el,node,o)=>{const q=document.createRange();q.selectNodeContents(el);q.setEnd(node,o);return q.toString().length};
   for(let i=i0;i<=i1;i++){const k=cur.blocks[i],el=blockEl(i);if(!k||k.k==='f'||!el)continue;
     const a=i===blk(r.startContainer)?off(el,r.startContainer,r.startOffset):0,

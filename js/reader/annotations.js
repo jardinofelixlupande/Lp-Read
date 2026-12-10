@@ -31,7 +31,7 @@ document.addEventListener('selectionchange',()=>{if(Date.now()<sfLock)return;if(
   autoScroll()});
 $('#sf').onpointerdown=e=>{e.preventDefault();sfLock=Date.now()+1500};
 $('#sf1').onclick=async()=>{if(!lastSel||!lastSel.length)return;
-  const tot=lastSel.reduce((n,p)=>n+p.s.length,0);if(lastSel.length>6||tot>1500){sfLock=0;getSelection().removeAllRanges();$('#sf').hidden=true;toast('Seleção demasiado longa. Escolha um trecho menor (até cerca de 1500 caracteres).',4000);return}
+  const tot=lastSel.reduce((n,p)=>n+p.s.length,0);if(lastSel.length>40||tot>15000){sfLock=0;getSelection().removeAllRanges();$('#sf').hidden=true;toast('Seleção demasiado longa. Escolhe um trecho menor (até cerca de 15 000 caracteres).',4000);return}
   lastSel.forEach(p=>{if(!cur.fav.some(f=>f.i===p.i&&f.a===p.a&&f.b===p.b))cur.fav.push({...p,t:Date.now()})});
   sfLock=0;getSelection().removeAllRanges();$('#sf').hidden=true;lastSel.forEach(p=>repaint(p.i));renderFav();try{await put(cur)}catch(e){}};
 /* busca: o texto normalizado de cada bloco é preparado uma vez por livro; a pesquisa espera o fim da escrita */
