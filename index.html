@@ -26,7 +26,7 @@
     <label for="f" class="imp">+ Importar primeiro PDF</label>
   </div>
   <label for="f" id="more" class="imp sm" hidden>+ Importar PDF</label>
-  <div id="cb" class="card cbn" hidden><b>Proteja os seus dados</b><p>Crie uma conta gratuita para guardar na nuvem os seus trechos, notas e a posição de leitura. É opcional: o app funciona sem conta.</p><div class="pr"><button id="cbo" class="primary">Ver como funciona</button><button id="cbx">Agora não</button></div></div>
+  <div id="cb" class="cbn" hidden><div><b>Sincronização</b><span>Guarda os teus trechos e notas na nuvem. Opcional.</span></div><button id="cbo" class="primary">Entrar</button><button id="cbx" class="lnk" aria-label="Fechar">✕</button></div>
   <div id="msg"></div>
   <div id="list"></div>
   <div id="cloudlist"></div>
@@ -65,15 +65,15 @@
   <label class="mi sel">Palavras difíceis<select id="dwt"><option value="1">Sublinhar</option><option value="0">Não sublinhar</option></select></label>
   <button class="mi" id="mi-exp">Exportar backup (ficheiro)</button>
   <label class="mi" for="bkf">Importar backup</label><input id="bkf" type="file" accept="application/json,.json" hidden>
-  <button class="mi" id="mi-acc">Conta e sincronização (opcional)</button>
+  <button class="mi" id="mi-acc">Conta</button>
   <button class="mi" id="mi-upd">Procurar atualizações</button>
   <label class="mi sel">Limite de livros<select id="mx"><option value="3">3 livros</option><option value="5">5 livros</option><option value="10">10 livros</option><option value="20">20 livros</option><option value="50">50 livros</option><option value="0">Sem limite</option></select></label>
   <p id="dst" style="opacity:.6;font-size:.85em;margin:10px 0 0;text-align:center"></p>
   <p id="mst" style="opacity:.8;margin:8px 0 0"></p>
-  <p id="ver" style="opacity:.5;font-size:.8em;margin:6px 0 0;text-align:center">DMRead 1.2.0</p>
+  <p id="ver" style="opacity:.5;font-size:.8em;margin:6px 0 0;text-align:center">DMRead 1.2.1</p>
   <button class="cl">Fechar</button>
 </div>
-<div id="wd" hidden><b id="wt" style="font:800 24px var(--ff)"></b><p id="wdf" style="margin:8px 0;line-height:1.45"></p><p id="wsy" style="opacity:.8;margin:0 0 6px"></p><p id="wcx" style="opacity:.7;font:italic .95em var(--ff);margin:6px 0 14px"></p><button id="wr" class="primary" hidden>Tentar novamente</button><button id="ws" class="primary">Guardar</button><button class="cl">Fechar</button></div>
+<div id="wd" hidden><b id="wt" style="font:800 24px var(--ff)"></b><p id="wdf" style="margin:8px 0;line-height:1.45"></p><p id="wsy" style="opacity:.8;margin:0 0 6px"></p><p id="wcx" style="opacity:.7;font:italic .95em var(--ff);margin:6px 0 14px"></p><button id="ws" class="primary">Guardar</button><button class="cl">Fechar</button></div>
 <div id="vc" hidden><b>Meu vocabulário</b><div id="vl"></div><button class="cl">Fechar</button></div>
 <div id="ts" hidden><b>Sumário</b><div id="tl"></div><button class="cl">Fechar</button></div>
   <div id="fs" hidden><b>Trechos e marcadores</b><div id="fl"></div><button class="cl">Fechar</button></div>
@@ -81,28 +81,26 @@
 <div id="nt" hidden><b>Nota</b><p id="ntq" style="opacity:.7;margin:8px 0;font-style:italic;line-height:1.4"></p><textarea id="ntt" rows="5" placeholder="Escreva a sua nota…"></textarea><button id="nts" class="primary">Guardar nota</button><button class="cl">Cancelar</button></div>
 <div id="ex" hidden><b id="exn" style="font:800 20px var(--ff);display:block;overflow-wrap:anywhere"></b><p id="exs" style="opacity:.7;margin:8px 0 14px;line-height:1.4"></p><button id="exi" class="primary">Importar e abrir</button><button class="cl">Cancelar</button></div>
 <div id="ac" hidden>
-  <b style="font:800 20px system-ui,sans-serif">Conta e sincronização</b>
+  <b class="ach">Conta</b>
   <div id="ac-out">
-    <p class="acp"><b>A conta é opcional.</b> Sem conta, o DMRead funciona normalmente e tudo fica <b>só neste aparelho</b>: se o desinstalar ou perder o telemóvel, perde os dados.</p>
-    <p class="acp">Com uma conta gratuita, ficam guardados na nuvem e sincronizam entre aparelhos: <b>trechos, notas, marcadores, posição de leitura, vocabulário e definições</b>. Os livros (PDF) só vão para a nuvem se o ativar depois.</p>
+    <p class="acsub">Opcional. Sincroniza os teus dados entre aparelhos.</p>
     <input id="acm" type="email" placeholder="E-mail" autocomplete="email">
-    <input id="acp" type="password" placeholder="Palavra-passe (mínimo 6)" autocomplete="current-password">
+    <input id="acp" type="password" placeholder="Palavra-passe" autocomplete="current-password">
     <button id="aci" class="primary">Entrar</button>
-    <button id="acc" class="mi">Criar conta gratuita</button>
-    <button id="acr" class="mi">Esqueci a palavra-passe</button>
+    <button id="acc" class="mi">Criar conta</button>
+    <button id="acr" class="lnk">Esqueci a palavra-passe</button>
   </div>
   <div id="ac-in" hidden>
-    <p id="acu" class="acp"></p>
-    <label class="mi sel">Guardar também os livros<input type="checkbox" id="acb"></label>
-    <p class="acp" style="font-size:.85em;opacity:.7">Usa o espaço gratuito da nuvem, que é limitado. Recomendado só para poucos livros.</p>
+    <div class="acrow"><span id="acav" class="acav"></span><div><b id="acu"></b><small id="acst"></small></div></div>
+    <label class="mi sel">Livros na nuvem<span class="swt"><input type="checkbox" id="acb"><i></i></span></label>
     <button id="acy" class="primary">Sincronizar agora</button>
-    <button id="aco" class="mi">Terminar sessão</button>
+    <button id="aco" class="lnk danger">Terminar sessão</button>
   </div>
-  <p id="acs" role="status" class="acp"></p>
+  <p id="acs" role="status"></p>
   <button class="cl">Fechar</button>
 </div>
-<div id="bz" class="modal" hidden><div class="mc"><div id="bzsp" class="spin"></div><b id="bzt"></b><p id="bzs"></p><div id="bzp" class="bar"><i id="bzb"></i></div><div class="pr"><button id="bzr" class="primary" hidden>Tentar novamente</button><button id="bzx">Cancelar</button></div></div></div>
-<div id="upd" class="modal" hidden><div class="mc"><b id="upt"></b><p id="ups"></p><div id="upp" class="bar" hidden><i id="upb"></i></div><div class="pr"><button id="upg" class="primary">Atualizar agora</button><button id="upw" hidden>Abrir no navegador</button><button id="upl">Mais tarde</button></div></div></div>
+<div id="bz" class="modal" hidden><div class="mc"><b id="bzt"></b><p id="bzs"></p><div id="bzp" class="bar"><i id="bzb"></i></div><div class="pr"><button id="bzr" class="primary" hidden>Tentar novamente</button><button id="bzx">Cancelar</button></div></div></div>
+<div id="upd" class="modal" hidden><div class="mc"><b id="upt">Nova versão disponível</b><p id="ups"></p><div class="pr"><button id="upg" class="primary">Atualizar</button><button id="upl">Mais tarde</button></div></div></div>
 <div id="rd" hidden>
   <div id="sc"><div id="txt"></div></div>
   <div class="top" id="tb"><button id="bk" aria-label="Voltar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="tt" id="tt"></div><button id="ti" aria-label="Sumário"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button><button id="sb" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button id="aa" aria-label="Aparência">Aa</button><button id="mo" aria-label="Mais opções"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
