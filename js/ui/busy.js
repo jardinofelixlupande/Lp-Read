@@ -1,4 +1,4 @@
-/* DMRead – Janela de progresso e de erro (importação e ligações): diz sempre o que se passa e permite cancelar ou tentar de novo */
+/* LPRead – Janela de progresso e de erro (importação e ligações): diz sempre o que se passa e permite cancelar ou tentar de novo */
 const Busy={cancelled:false,retry:null,
   show(t,s,{cancel=false}={}){this.cancelled=false;this.retry=null;$('#bzt').textContent=t;$('#bzs').textContent=s||'';$('#bzb').style.width='0%';
     $('#bzp').hidden=false;$('#bzr').hidden=true;$('#bzx').hidden=!cancel;$('#bzx').textContent='Cancelar';$('#bz').hidden=false;
