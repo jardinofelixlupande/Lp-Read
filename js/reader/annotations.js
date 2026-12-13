@@ -1,15 +1,16 @@
-/* DMRead – Destaques, seleção e busca */
+/* LPRead – Destaques, seleção e busca */
 /* destaques, favoritos de trecho e busca */
 let hq=null,lastSel=null;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function paint(e,k,i){const R=[];
-  cur.fav.forEach(f=>{if(f.i===i&&!f.lost){const a=f.a!=null?f.a:k.t.indexOf(f.s);if(a>=0)R.push([a,f.a!=null?f.b:a+f.s.length,''])}});
+  cur.fav.forEach(f=>{const r=favRange(f,i,k.t);if(r)R.push([r[0],r[1],''])});   // um trecho pode atravessar vários blocos
   if(hq&&hq.s.has(i)){const t=nz(k.t),q=hq.q;let a=t.indexOf(q);while(a>=0){R.push([a,a+q.length,'q']);a=t.indexOf(q,a+q.length)}}
   if(k.k==='p')R.push(...dictRanges(k.t,R));R.sort((x,y)=>x[0]-y[0]);let h='',p=0;
   for(const [a,b,c,w] of R){if(a<p)continue;h+=esc(k.t.slice(p,a))+(c==='d'?'<span class="dw" data-w="'+w+'">'+esc(k.t.slice(a,b))+'</span>':'<mark'+(c?' class="q"':'')+'>'+esc(k.t.slice(a,b))+'</mark>');p=b}
   e.innerHTML=h+esc(k.t.slice(p))}
 const repaint=i=>{const e=blockEl(i);if(e&&cur.blocks[i].k!=='f')paint(e,cur.blocks[i],i)};
+const repaintFav=f=>{for(let i=f.i;i<=favSpan(f);i++)repaint(i)};
 /* ao tocar nos botões Favoritar/Significado a seleção não pode ser desfeita antes do toque ser tratado */
 let sfLock=0,asLast=0,asT=0,asStart=0,selfExt=false;
 const focusRect=s=>{if(!s.focusNode)return null;try{const r=document.createRange();r.setStart(s.focusNode,s.focusOffset);r.collapse(true);const b=r.getBoundingClientRect();return b.height?b:null}catch(e){return null}};
@@ -32,8 +33,9 @@ document.addEventListener('selectionchange',()=>{if(Date.now()<sfLock)return;if(
 $('#sf').onpointerdown=e=>{e.preventDefault();sfLock=Date.now()+1500};
 $('#sf1').onclick=async()=>{if(!lastSel||!lastSel.length)return;
   const tot=lastSel.reduce((n,p)=>n+p.s.length,0);if(lastSel.length>40||tot>15000){sfLock=0;getSelection().removeAllRanges();$('#sf').hidden=true;toast('Seleção demasiado longa. Escolhe um trecho menor (até cerca de 15 000 caracteres).',4000);return}
-  lastSel.forEach(p=>{if(!cur.fav.some(f=>f.i===p.i&&f.a===p.a&&f.b===p.b))cur.fav.push({...p,t:Date.now()})});
-  sfLock=0;getSelection().removeAllRanges();$('#sf').hidden=true;lastSel.forEach(p=>repaint(p.i));renderFav();try{await put(cur)}catch(e){}};
+  const f=favFromParts(lastSel);   // uma seleção contínua = UM favorito, mesmo que atravesse vários parágrafos/blocos
+  if(!cur.fav.some(x=>sameFav(x,f)))cur.fav.push(f);
+  sfLock=0;getSelection().removeAllRanges();$('#sf').hidden=true;repaintFav(f);renderFav();try{await put(cur)}catch(e){}};
 /* busca: o texto normalizado de cada bloco é preparado uma vez por livro; a pesquisa espera o fim da escrita */
 let sIdx=null,sT;
 const searchIndex=()=>{if(!sIdx||sIdx.id!==cur.id)sIdx={id:cur.id,t:cur.blocks.map(k=>k.k==='f'?'':nz(k.t))};return sIdx.t};

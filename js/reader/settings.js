@@ -1,4 +1,4 @@
-/* DMRead – Painéis e configurações de leitura */
+/* LPRead – Painéis e configurações de leitura */
 /* configurações */
 $('#aa').onclick=()=>openSheet('#sh');
 $('#sb').onclick=()=>{openSheet('#ss');$('#q').focus()};

@@ -1,4 +1,4 @@
-/* DMRead – Leitor. Só uma "janela" do livro (≈100 blocos) fica no ecrã: abre depressa e não pesa.
+/* LPRead – Leitor. Só uma "janela" do livro (≈100 blocos) fica no ecrã: abre depressa e não pesa.
    A posição é sempre o índice do bloco no livro; páginas por deslize viram exatamente uma de cada vez. */
 const paged=()=>S.mode==='pages',CH=100,off=()=>Math.round($('#tb').getBoundingClientRect().bottom)+14;
 let WIN={a:0,b:0},pg=0,tm,loading=false;const sw={arm:false,on:false,x0:0,y0:0,dx:0,t0:0,id:0,end:0};
@@ -7,6 +7,7 @@ const pageCount=()=>Math.max(1,Math.round(($('#txt').scrollWidth+2*S.mr)/strideW
 const padT=()=>parseFloat(getComputedStyle($('#sc')).paddingTop)||0;
 const blockEl=i=>i>=WIN.a&&i<WIN.b?$('#txt').children[i-WIN.a]:null;
 function mkBlock(i){const k=cur.blocks[i],e=document.createElement(k.k==='f'?'figure':k.k==='h'?'h'+(k.lv||2):'p');e.dataset.i=i;
+  if(k.k==='f'&&!k.src){e.className='fig ph';e.append(elt('span','',(k.lb||'Figura')+' · p. '+k.n+' · imagem não incluída na cópia da nuvem'));return e}   // livro descarregado da nuvem: sem imagens
   if(k.k==='f'){e.className='fig';const im=new Image();im.src=k.src;im.loading='lazy';im.alt=k.lb||'Figura';
     const cp=document.createElement('span');cp.textContent=(k.lb||'Figura')+' · p. '+k.n+' · toque para ampliar';e.append(im,cp);
     e.onclick=ev=>{ev.stopPropagation();$('#im').src=k.src;resetZ();$('#iv').hidden=false;Nav.push('viewer',()=>{$('#iv').hidden=true})}}
@@ -17,7 +18,10 @@ async function openBook(meta){const m=$('#msg');m.textContent='A abrir…';const
   try{b=await ensureContent(meta)}catch(e){}
   if(!b||!b.blocks){m.textContent='Não foi possível abrir este livro. Importe-o de novo.';return}
   m.textContent='';if(old){try{await putContent(b);await put(b)}catch(e){}}
-  if(!b.marks)b.marks=[];cur=b;hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();
+  else{try{const fr=await tx('b','readonly',s=>s.get(b.id));if(fr){b.fav=fr.fav||[];b.marks=fr.marks||[];b.pos=fr.pos||0}}catch(e){}}   // dados mais recentes (a lista da biblioteca pode estar desatualizada após uma sincronização)
+  if(!b.marks)b.marks=[];if(!b.fav)b.fav=[];
+  b.fav=b.fav.map(f=>relocate(b.blocks,f));b.marks=b.marks.map(m=>{const r=relocate(b.blocks,{i:m.i,a:0,b:(m.s||'').length,s:m.s||''});return {...m,i:r.i,lost:r.lost}});   // cada aparelho volta a localizar o texto
+  cur=b;hq=null;back=null;$('#sn').hidden=$('#jb').hidden=true;b.t=Date.now();
   $('#lib').hidden=true;$('#rd').hidden=false;$('#tt').textContent=cleanTitle(b.title);
   Nav.push('reader',closeBook);WIN={a:0,b:0};
   requestAnimationFrame(()=>{try{goTo(b.pos);prog()}catch(e){console.error(e);toast('Não foi possível abrir este livro. Importe-o de novo.',4500);Nav.back()}});renderFav()}
@@ -73,5 +77,5 @@ function renderFav(){const l=$('#fl');l.textContent='';const key=userKey(cur);
     if(f.n){const n=elt('span','nt',f.n);n.style.flexBasis='100%';d.append(n)}
     if(!f.lost){const g=elt('button','','Ir');g.onclick=()=>{closeSheets();jump(f.i)};d.append(g)}
     const nb=elt('button','',f.n?'Editar nota':'Nota');nb.onclick=()=>editNote(key,f);
-    const r=elt('button','','Remover');r.onclick=async()=>{cur.fav=cur.fav.filter(x=>x!==f);try{await put(cur)}catch(e){}renderFav();repaint(f.i)};
+    const r=elt('button','','Remover');r.onclick=async()=>{cur.fav=cur.fav.filter(x=>x!==f);try{await put(cur)}catch(e){}renderFav();repaintFav(f)};   // remove o trecho inteiro (todos os blocos)
     d.append(nb,r);l.append(d)})}

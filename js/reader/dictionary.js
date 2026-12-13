@@ -1,4 +1,4 @@
-/* DMRead – Palavras difíceis: dicionário embutido (data/dict-pt.txt), sublinhado pontilhado, significado, "já conheço" e vocabulário */
+/* LPRead – Palavras difíceis: dicionário embutido (data/dict-pt.txt), sublinhado pontilhado, significado, "já conheço" e vocabulário */
 const dn=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const DIDX=new Map(),DENT=new Map(),DINFO={n:0,bad:0};let DREADY=false;
 const variants=w=>{const v=[w,w+'s',w+'es'];
@@ -44,7 +44,7 @@ $('#dwt').onchange=()=>{S.dw=+$('#dwt').value;saveS();repaintAll()};
 /* Significado de qualquer palavra: Dicionário Aberto (online, domínio público), com cache no aparelho */
 /* Significado de qualquer palavra: Dicionário Aberto (online, domínio público), com cache no aparelho */
 async function lookup(w){const k='dc_'+dn(w);try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c)return c}catch(e){}
-  const r=await fetchT('https://api.dicionario-aberto.net/word/'+encodeURIComponent(w.toLowerCase()),{},9000);
+  const r=await fetchN('https://api.dicionario-aberto.net/word/'+encodeURIComponent(w.toLowerCase()),{},9000);
   if(!r.ok)throw Object.assign(new Error('http '+r.status),{code:'http'});
   const j=await r.json(),defs=[];(Array.isArray(j)?j:[]).forEach(e=>((e.xml||'').match(/<def>[\s\S]*?<\/def>/g)||[]).forEach(x=>defs.push(x.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim())));
   const c=defs.filter(Boolean).slice(0,3);if(c.length)try{localStorage.setItem(k,JSON.stringify(c))}catch(e){}return c}
