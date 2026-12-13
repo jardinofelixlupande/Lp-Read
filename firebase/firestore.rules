@@ -1,8 +1,79 @@
 rules_version = '2';
+// LPRead – regras do Firestore. Cada utilizador só acede aos SEUS dados: users/{uid}/...
+//   meta/settings  definições + vocabulário (1 documento)
+//   meta/cloud     registo dos livros na nuvem: mapa {chave-do-livro: {...}} com NO MÁXIMO 5 livros  ← o limite é imposto AQUI, no servidor
+//   data/{livro}   trechos, notas, marcadores e posição de leitura de cada livro
+//   parts/{livro}__000N  texto do livro (campo binário comprimido, até 8 partes) – só para livros registados em meta/cloud
+//   books/{livro}  formato antigo: só leitura e remoção (migrado para meta/cloud pelo app)
+// Como o limite é aplicado: cada alteração de meta/cloud tem de ser exatamente UMA destas coisas, medida contra o estado atual do servidor
+//   (resource.data), por isso dois aparelhos a escrever ao mesmo tempo nunca ultrapassam 5:
+//   (a) mesmas chaves (estado/versão de um livro)  (b) +1 livro, com o total final ≤ 5  (c) −1 livro.
+//   Contas antigas com mais de 5 livros mantêm-nos (nada é apagado), mas não podem juntar mais até ficarem abaixo de 5.
+// Nota: estas regras ainda não foram executadas no emulador do Firebase; ver README (testar antes de publicar).
 service cloud.firestore {
-  match /databases/{db}/documents {
-    match /users/{uid}/{doc=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+  match /databases/{database}/documents {
+
+    function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function regPath(uid) { return /databases/$(database)/documents/users/$(uid)/meta/cloud; }
+    function okKey(k) { return k.matches('[A-Za-z0-9:_-]{1,80}'); }
+
+    // alteração permitida ao registo de livros, comparando o estado atual (o) com o novo (n)
+    function regStep(o, n) {
+      return (n.size() == o.size() && n.keys().hasAll(o.keys()))                       // (a) só estado/versão
+          || (n.size() == o.size() + 1 && n.size() <= 5 && n.keys().hasAll(o.keys()))  // (b) +1 livro, máx. 5
+          || (n.size() == o.size() - 1 && o.keys().hasAll(n.keys()));                  // (c) −1 livro
+    }
+
+    match /users/{uid} {
+
+      match /meta/settings {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['v','st','ts','stm','vdel','theme','ff','sz','lh','mr','bg','al','mode','dw','vocab','max','cloudBooks'])
+          && (!('vocab' in request.resource.data) || (request.resource.data.vocab is list && request.resource.data.vocab.size() <= 1500));
+        allow delete: if false;
+      }
+
+      match /meta/cloud {
+        allow read: if isOwner(uid);
+        // criação (inclui importar livros de contas antigas, que podem já ter mais de 5; nunca mais de 50)
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['v','books','ts'])
+          && request.resource.data.books is map
+          && request.resource.data.books.size() <= 50;
+        allow update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['v','books','ts'])
+          && request.resource.data.books is map
+          && regStep(resource.data.books, request.resource.data.books);
+        allow delete: if false;
+      }
+
+      match /data/{key} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && okKey(key)
+          && request.resource.data.keys().hasOnly(['v','key','hash','title','fav','marks','pos','ps','pt','n','t','del','ts'])
+          && (!('fav' in request.resource.data) || (request.resource.data.fav is list && request.resource.data.fav.size() <= 3000))
+          && (!('marks' in request.resource.data) || (request.resource.data.marks is list && request.resource.data.marks.size() <= 1000));
+        allow delete: if isOwner(uid);
+      }
+
+      // texto do livro: só se o livro estiver registado em meta/cloud (logo, dentro do limite de 5)
+      match /parts/{pid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && pid.matches('[A-Za-z0-9:_-]{1,80}__000[0-7]')
+          && (pid.split('__')[0] in get(regPath(uid)).data.books)
+          && request.resource.data.keys().hasOnly(['i','d'])
+          && request.resource.data.i is int
+          && request.resource.data.d is bytes
+          && request.resource.data.d.size() <= 800000;
+      }
+
+      // formato antigo (antes do limite de 5): continua legível e removível, já não se escreve
+      match /books/{key} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if false;
+      }
     }
   }
 }

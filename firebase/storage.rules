@@ -1,8 +1,10 @@
 rules_version = '2';
+// LPRead – o app NÃO usa o Cloud Storage (os livros vão em texto comprimido para o Firestore, dentro do plano gratuito).
+// Por isso nada é permitido: assim, mesmo que o Storage seja ativado, ninguém consegue gravar ficheiros nele através do app.
 service firebase.storage {
   match /b/{bucket}/o {
-    match /users/{uid}/{file=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    match /{allPaths=**} {
+      allow read, write: if false;
     }
   }
 }
