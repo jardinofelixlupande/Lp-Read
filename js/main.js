@@ -1,4 +1,4 @@
-/* DMRead – Inicialização */
+/* LPRead – Inicialização */
 apply();renderLib().finally(()=>{try{Capacitor.Plugins.SplashScreen.hide({fadeOutDuration:180}).catch(()=>{})}catch(e){}});loadDict();
 $("#cfgl").onclick=()=>openSheet("#sh");
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.theme==="auto")apply()});
