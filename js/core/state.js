@@ -1,11 +1,20 @@
-/* DMRead – Estado, configurações e aparência (cores da barra do sistema incluídas) */
+/* LPRead – Estado, configurações e aparência (cores da barra do sistema incluídas) */
 const $=s=>document.querySelector(s);
 const cleanTitle=t=>String(t||'').replace(/\.pdf$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
 const elt=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const toast=(t,ms=2200)=>{const e=$('#toast');if(!e)return;e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms)};
 let S={dw:1,known:[],vocab:[],max:10,al:'justify',mode:'scroll',theme:'auto',ff:'Georgia,serif',sz:19,lh:1.7,mr:20,bg:''},cur=null;
 try{Object.assign(S,JSON.parse(localStorage.getItem('S')||'{}'))}catch(e){}
-function saveS(){S.st=Date.now();try{localStorage.setItem('S',JSON.stringify(S))}catch(e){}try{Cloud.queueSettings()}catch(e){}}
+/* Configurações sincronizadas entre aparelhos. 'max' (limite de livros neste aparelho) e 'cloudBooks' (legado) ficam só no aparelho. */
+const SYNC_KEYS=['theme','ff','sz','lh','mr','bg','al','mode','dw','vocab'];
+/* S0 = valor de cada chave na última gravação: permite datar só a chave que mudou e detetar palavras apagadas do vocabulário (lápides) */
+const S0={};const snapS=()=>SYNC_KEYS.forEach(k=>{S0[k]=JSON.stringify(S[k])});snapS();
+function stampS(){const now=Date.now();S.stm=S.stm||{};S.vdel=S.vdel||{};
+  SYNC_KEYS.forEach(k=>{const j=JSON.stringify(S[k]);if(j===S0[k])return;
+    if(k==='vocab'){const was=new Set((JSON.parse(S0.vocab||'[]')||[]).map(v=>v.w)),is=new Set((S.vocab||[]).map(v=>v.w));was.forEach(w=>{if(!is.has(w))S.vdel[w]=now})}
+    S.stm[k]=now;S0[k]=j});S.st=now}
+const persistS=()=>{try{localStorage.setItem('S',JSON.stringify(S))}catch(e){}};
+function saveS(){stampS();persistS();try{Cloud.queueSettings()}catch(e){}}
 const lum=c=>{const m=/#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c||'');if(!m)return 0;const f=v=>{v=parseInt(v,16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(m[1])+.7152*f(m[2])+.0722*f(m[3])};
 const isDark=c=>lum(c)<.18;
 /* cor de fundo escolhida pelo leitor: o texto passa a ter sempre o melhor contraste (preto ou claro) */

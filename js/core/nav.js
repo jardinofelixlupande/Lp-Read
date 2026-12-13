@@ -1,4 +1,4 @@
-/* DMRead – Navegação: cada camada aberta (leitor, painel, imagem) é uma "camada".
+/* LPRead – Navegação: cada camada aberta (leitor, painel, imagem) é uma "camada".
    No APK o botão voltar do Android fecha a camada do topo (e na biblioteca pede um segundo toque para sair).
    No navegador usa o histórico, para o voltar do browser funcionar do mesmo modo. */
 const isApp=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());

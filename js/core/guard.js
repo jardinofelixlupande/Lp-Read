@@ -1,4 +1,4 @@
-/* DMRead – Rede de segurança: regista os erros e só avisa quando algo foi mesmo notado pelo utilizador.
+/* LPRead – Rede de segurança: regista os erros e só avisa quando algo foi mesmo notado pelo utilizador.
    Nada de avisos no arranque nem por falhas de rede ou de plugins em segundo plano. */
 if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...n){while(this.firstChild)this.removeChild(this.firstChild);this.append(...n)};
 const guardT0=Date.now();let guardAt=0;
