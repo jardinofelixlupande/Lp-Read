@@ -7,7 +7,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-/** DMRead – abre um endereço no navegador do sistema (descarregamento do APK da nova versão). Sem permissões extra. */
+/** LPRead – abre um endereço no navegador do sistema (descarregamento do APK da nova versão). Sem permissões extra. */
 @CapacitorPlugin(name = "Updater")
 public class UpdaterPlugin extends Plugin {
     @PluginMethod
