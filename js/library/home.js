@@ -1,6 +1,6 @@
-/* DMRead – Início: barra inferior (Vocabulário · Biblioteca · Trechos · Anotações). Só existe fora da leitura.
+/* LPRead – Início: barra inferior (Vocabulário · Biblioteca · Trechos · Anotações). Só existe fora da leitura.
    Trechos e notas vêm do armazém de dados do utilizador: continuam aqui mesmo depois de apagar o PDF. */
-const TABS=['voc','lib','pas','not'],same=(x,f)=>x.i===f.i&&x.a===f.a&&x.b===f.b&&x.s===f.s;
+const TABS=['voc','lib','pas','not'],same=(x,f)=>sameFav(x,f);
 let tab='lib',notePend=null;
 function showPane(n){tab=n;TABS.forEach(t=>{$('#p-'+t).hidden=t!==n;$('#nb-'+t).classList.toggle('on',t===n)});
   if(n==='voc')renderVoc();else if(n==='pas')renderPas();else if(n==='not')renderNot()}

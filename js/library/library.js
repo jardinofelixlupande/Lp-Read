@@ -1,4 +1,4 @@
-/* DMRead – Biblioteca: cartões com a capa do livro, progresso e "continuar a ler" */
+/* LPRead – Biblioteca: cartões com a capa do livro, progresso e "continuar a ler" */
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const TRASH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>';
 async function renderLib(){let bs=[];
