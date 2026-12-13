@@ -1,4 +1,4 @@
-/* DMRead – Importação e processamento de PDF.
+/* LPRead – Importação e processamento de PDF.
    Com progresso e cancelamento, tempo limite por passo, página com erro não deita a importação abaixo, orçamento de memória para imagens e "tentar de novo". */
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const friendlyErr=err=>err&&err.name==='PasswordException'?'Este PDF está protegido por palavra-passe. Retire a proteção e tente de novo.':
