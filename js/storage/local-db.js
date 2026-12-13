@@ -1,4 +1,4 @@
-/* DMRead – Armazenamento local (IndexedDB).
+/* LPRead – Armazenamento local (IndexedDB).
    'b' = dados leves do livro (título, capa, progresso, favoritos): rápido de gravar e de listar.
    'c' = conteúdo pesado (texto e imagens): só é lido ao abrir o livro.
    'u' = dados do utilizador por documento (chave = SHA-256): trechos, notas, marcadores e posição. Apagar o livro NÃO os apaga. */
@@ -10,12 +10,21 @@ const strip=b=>{const m={...b};delete m.blocks;return m};
 const userKey=b=>b.hash||'id:'+b.id;
 const userRec=b=>({key:userKey(b),hash:b.hash||'',title:b.title,fav:b.fav||[],marks:b.marks||[],pos:b.pos||0,n:b.n||0,
   ps:((b.blocks&&b.blocks[b.pos]&&b.blocks[b.pos].t)||'').slice(0,80),t:Date.now()});
-const sameRec=(o,r)=>JSON.stringify([o.fav,o.marks,o.pos])===JSON.stringify([r.fav,r.marks,r.pos]);
-/* só grava (e só atualiza a data) se algo mudou: evita sobrepor dados mais recentes vindos de outro aparelho */
-const putUser=async b=>{const r=userRec(b),o=await getUser(r.key);if(o&&sameRec(o,r))return;return tx('u','readwrite',s=>s.put(r))};
+const sameRec=(o,r)=>sameUser(o,r);
+/* Só grava (e só atualiza a data) se algo mudou: evita sobrepor dados mais recentes vindos de outro aparelho.
+   Infere o que mudou: itens que desapareceram → lápides (o apagar chega aos outros aparelhos), itens alterados → 'm', posição → 'pt'.
+   Devolve 's' (trechos/marcadores mudaram), 'p' (só a posição) ou '' (nada mudou). 'sv' (versão já enviada para a nuvem) preserva-se. */
+const putUser=async b=>{const r=ensureIds(userRec(b)),o0=await getUser(r.key),o=o0&&normUser(o0);
+  r.del=o?{...o.del}:{};r.pt=o?o.pt||0:0;r.sv=o0?o0.sv||0:0;
+  if(o&&sameRec(o,r))return '';
+  const now=Date.now();trackChanges(o,r,now);
+  const struct=!o||!sameUser(o,{...r,pos:o.pos,ps:o.ps,pt:o.pt});
+  if(!o||(o.pos||0)!==(r.pos||0))r.pt=now;
+  r.t=now;await tx('u','readwrite',s=>s.put(r));
+  const kind=struct?'s':'p';try{Cloud.queueState(b,kind)}catch(e){}return kind};
 const getUser=k=>tx('u','readonly',s=>s.get(k));
 const allUsers=()=>tx('u','readonly',s=>s.getAll());
-const put=b=>{b.u=Date.now();try{Cloud.queueState(b)}catch(e){}return Promise.all([tx('b','readwrite',s=>s.put(strip(b))),putUser(b)])};
+const put=b=>{b.u=Date.now();return Promise.all([tx('b','readwrite',s=>s.put(strip(b))),putUser(b)])};
 const putContent=b=>tx('c','readwrite',s=>s.put({id:b.id,blocks:b.blocks}));
 const all=()=>tx('b','readonly',s=>s.getAll());
 const getContent=id=>tx('c','readonly',s=>s.get(id));
