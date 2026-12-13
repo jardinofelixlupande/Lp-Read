@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DMRead – Teu livro. Teu jeito</title>
+<title>LPRead – Teu livro. Teu jeito</title>
 <meta name="theme-color" content="#f1e6c9">
 <style>html{background:#1b1a17}@media (prefers-color-scheme:light){html{background:#f1e6c9}}</style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 </head>
 <body>
 <div id="lib">
-  <header class="lh"><b class="logo">DMRead</b><button id="cfgl" aria-label="Aparência"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button><button id="lmo" aria-label="Mais opções"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></header>
+  <header class="lh"><b class="logo">LPRead</b><button id="cfgl" aria-label="Aparência"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button><button id="lmo" aria-label="Mais opções"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></header>
   <section id="p-lib" class="pane">
   <h1>A tua biblioteca.</h1>
   <p class="h2">Ao teu ritmo.</p>
@@ -70,7 +70,7 @@
   <label class="mi sel">Limite de livros<select id="mx"><option value="3">3 livros</option><option value="5">5 livros</option><option value="10">10 livros</option><option value="20">20 livros</option><option value="50">50 livros</option><option value="0">Sem limite</option></select></label>
   <p id="dst" style="opacity:.6;font-size:.85em;margin:10px 0 0;text-align:center"></p>
   <p id="mst" style="opacity:.8;margin:8px 0 0"></p>
-  <p id="ver" style="opacity:.5;font-size:.8em;margin:6px 0 0;text-align:center">DMRead 1.2.1</p>
+  <p id="ver" style="opacity:.5;font-size:.8em;margin:6px 0 0;text-align:center">LPRead 1.3.0</p>
   <button class="cl">Fechar</button>
 </div>
 <div id="wd" hidden><b id="wt" style="font:800 24px var(--ff)"></b><p id="wdf" style="margin:8px 0;line-height:1.45"></p><p id="wsy" style="opacity:.8;margin:0 0 6px"></p><p id="wcx" style="opacity:.7;font:italic .95em var(--ff);margin:6px 0 14px"></p><button id="ws" class="primary">Guardar</button><button class="cl">Fechar</button></div>
@@ -92,11 +92,20 @@
   </div>
   <div id="ac-in" hidden>
     <div class="acrow"><span id="acav" class="acav"></span><div><b id="acu"></b><small id="acst"></small></div></div>
-    <label class="mi sel">Livros na nuvem<span class="swt"><input type="checkbox" id="acb"><i></i></span></label>
+    <button class="mi" id="acb">Livros na nuvem · <span id="acbn">0/5</span></button>
     <button id="acy" class="primary">Sincronizar agora</button>
+    <button id="acd" class="lnk">Testar ligação</button>
+    <div id="acdg" class="acp" hidden></div>
     <button id="aco" class="lnk danger">Terminar sessão</button>
   </div>
   <p id="acs" role="status"></p>
+  <button class="cl">Fechar</button>
+</div>
+<div id="cbk" hidden>
+  <b class="ach">Livros na nuvem</b>
+  <p class="acsub" id="cbu"></p>
+  <p class="acsub">Escolhe até 5 livros. Só o texto processado é enviado (sem PDF, imagens ou capa): poupa espaço e ligação. Os outros livros continuam só neste aparelho.</p>
+  <div id="cbl"></div>
   <button class="cl">Fechar</button>
 </div>
 <div id="bz" class="modal" hidden><div class="mc"><b id="bzt"></b><p id="bzs"></p><div id="bzp" class="bar"><i id="bzb"></i></div><div class="pr"><button id="bzr" class="primary" hidden>Tentar novamente</button><button id="bzx">Cancelar</button></div></div></div>
@@ -116,10 +125,12 @@
 <script src="js/core/state.js"></script>
 <script src="js/core/version.js"></script>
 <script src="js/core/net.js"></script>
+<script src="js/core/native.js"></script>
 <script src="js/core/guard.js"></script>
 <script src="js/core/nav.js"></script>
 <script src="js/ui/sheets.js"></script>
 <script src="js/ui/busy.js"></script>
+<script src="js/storage/model.js"></script>
 <script src="js/storage/local-db.js"></script>
 <script src="js/storage/userdata.js"></script>
 <script src="js/library/library.js"></script>
@@ -139,6 +150,7 @@
 <script src="js/core/updater.js"></script>
 <script src="js/menu/menu.js"></script>
 <script src="firebase/firebase-config.js"></script>
+<script src="js/cloud/books.js"></script>
 <script src="js/cloud/cloud.js"></script>
 <script src="js/cloud/account.js"></script>
 <script src="js/main.js"></script>

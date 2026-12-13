@@ -1,18 +1,15 @@
 {
- "appId": "app.dmread.reader",
- "appName": "DMRead",
- "webDir": "www",
- "plugins": {
-  "CapacitorHttp": {
-   "enabled": true
+  "appId": "app.dmread.reader",
+  "appName": "LPRead",
+  "webDir": "www",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 0,
+      "backgroundColor": "#1b1a17",
+      "showSpinner": false,
+      "launchFadeOutDuration": 180
+    }
   },
-  "SplashScreen": {
-   "launchAutoHide": false,
-   "launchShowDuration": 0,
-   "backgroundColor": "#1b1a17",
-   "showSpinner": false,
-   "launchFadeOutDuration": 180
-  }
- },
- "backgroundColor": "#1b1a17"
+  "backgroundColor": "#1b1a17"
 }
